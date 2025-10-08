@@ -4,114 +4,344 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card'
 import { cn } from '@/lib/utils'
 import { PlusIcon, CalendarIcon, ClockIcon, MountainIcon, SparklesIcon } from 'lucide-react'
 
-// Complex charcoal-style mountain background component
+// Complex charcoal-style mountain background component - Memory Heavy Edition
 function CharcoalMountainBackground({ charcoalActive }: { charcoalActive: boolean }) {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      <div className="absolute inset-0 opacity-6">
-        <svg viewBox="0 0 2000 2000" className="w-full h-full">
-          {/* Background layer - distant mountains */}
-          <g className="text-foreground/8">
-            <path d="M0 2000 L200 1600 Q400 1400 600 1500 T1000 1300 L1200 1400 Q1400 1200 1600 1300 T2000 1100 L2000 2000 Z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M0 2000 L150 1700 Q350 1500 550 1600 T950 1400 L1100 1500 Q1300 1300 1500 1400 T1900 1200 L2000 1250 L2000 2000 Z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+      <div className="absolute inset-0 opacity-25">
+        <svg viewBox="0 0 2500 2500" className="w-full h-full">
+          {/* Ultra-distant background haze */}
+          <g className="text-foreground/5">
+            <path d="M0 2500 L300 2200 Q600 1900 900 2000 T1500 1700 L1800 1800 Q2100 1500 2400 1600 T2500 1400 L2500 2500 Z" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round" opacity="0.3" />
+            <path d="M0 2500 L250 2300 Q500 2100 750 2200 T1250 2000 L1450 2100 Q1750 1900 2050 2000 T2450 1800 L2500 1850 L2500 2500 Z" fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" strokeLinejoin="round" opacity="0.2" />
           </g>
 
-          {/* Middle distance mountains */}
-          <g className="text-foreground/12">
-            <path d="M0 2000 L100 1400 Q300 1200 500 1300 T800 1100 L950 1200 Q1150 1000 1350 1100 T1650 900 L1800 1000 Q1900 850 2000 900 L2000 2000 Z" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M0 2000 L80 1450 Q280 1250 480 1350 T780 1150 L880 1250 Q1080 1050 1280 1150 T1580 950 L1680 1050 Q1780 900 1880 950 L2000 920 L2000 2000 Z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-
-            {/* Broken charcoal pieces */}
-            <path d="M450 1300 Q470 1290 490 1295" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            <path d="M750 1100 Q770 1090 790 1095" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
-            <path d="M1050 1200 Q1070 1190 1090 1195" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            <path d="M1350 1000 Q1370 990 1390 995" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
+          {/* Distant background mountains - subtle */}
+          <g className="text-foreground/10">
+            <path d="M0 2500 L150 2100 Q350 1900 550 2000 T850 1800 L1050 1900 Q1250 1700 1450 1800 T1850 1600 L2050 1700 Q2250 1500 2450 1600 L2500 1550 L2500 2500 Z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M0 2500 L100 2150 Q300 1950 500 2050 T800 1850 L900 1950 Q1100 1750 1300 1850 T1700 1650 L1850 1750 Q2050 1550 2250 1650 T2500 1450 L2500 2500 Z" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
+            {/* Subtle charcoal breaks */}
+            <path d="M400 2000 Q420 1990 440 1995" fill="none" stroke="currentColor" strokeWidth="0.5" strokeLinecap="round" />
+            <path d="M700 1850 Q720 1840 740 1845" fill="none" stroke="currentColor" strokeWidth="0.4" strokeLinecap="round" />
+            <path d="M1000 1900 Q1020 1890 1040 1895" fill="none" stroke="currentColor" strokeWidth="0.6" strokeLinecap="round" />
+            <path d="M1400 1750 Q1420 1740 1440 1745" fill="none" stroke="currentColor" strokeWidth="0.5" strokeLinecap="round" />
+            <path d="M1800 1650 Q1820 1640 1840 1645" fill="none" stroke="currentColor" strokeWidth="0.4" strokeLinecap="round" />
+            <path d="M2200 1550 Q2220 1540 2240 1545" fill="none" stroke="currentColor" strokeWidth="0.6" strokeLinecap="round" />
+            {/* Dust haze */}
+            <circle cx="600" cy="1950" r="0.5" fill="currentColor" opacity="0.2" />
+            <circle cx="1200" cy="1800" r="0.3" fill="currentColor" opacity="0.15" />
+            <circle cx="1800" cy="1700" r="0.4" fill="currentColor" opacity="0.25" />
           </g>
 
-          {/* Foreground mountains - highly detailed */}
-          <g className="text-foreground/15">
-            <path d="M0 2000 L50 1200 Q250 1000 450 1100 T750 900 L850 1000 Q1050 800 1250 900 T1550 700 L1650 800 Q1750 650 1850 700 L2000 650 L2000 2000 Z" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M0 2000 L30 1250 Q230 1050 430 1150 T730 950 L830 1050 Q1030 850 1230 950 T1530 750 L1630 850 Q1730 700 1830 750 L2000 700 L2000 2000 Z" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
-
-            {/* Complex charcoal fragments */}
-            <path d="M200 1100 Q220 1090 240 1095 Q250 1098 260 1095" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            <path d="M500 900 Q520 890 540 895 Q550 898 560 895" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            <path d="M800 1000 Q820 990 840 995 Q850 998 860 995" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            <path d="M1100 800 Q1120 790 1140 795 Q1150 798 1160 795" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            <path d="M1400 900 Q1420 890 1440 895 Q1450 898 1460 895" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            <path d="M1700 700 Q1720 690 1740 695 Q1750 698 1760 695" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          {/* Mid-distant mountains - building complexity */}
+          <g className="text-foreground/18">
+            <path d="M0 2500 L80 1900 C200 1700 400 1750 600 1650 S1000 1500 1200 1550 C1400 1450 1600 1500 1800 1400 S2200 1250 2400 1300 C2500 1250 2500 2500 Z" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M0 2500 L60 1950 C180 1750 380 1800 580 1700 S980 1550 1180 1600 C1380 1500 1580 1550 1780 1450 S2180 1300 2380 1350 C2480 1300 2500 2500 Z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            {/* More broken fragments */}
+            <path d="M300 1800 Q320 1790 340 1795 Q350 1798 360 1795" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
+            <path d="M600 1700 Q620 1690 640 1695 Q650 1698 660 1695 Q670 1692 680 1695" fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" />
+            <path d="M900 1600 Q920 1590 940 1595 Q950 1598 960 1595 Q970 1592 980 1595" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+            <path d="M1200 1550 Q1220 1540 1240 1545 Q1250 1548 1260 1545 Q1270 1542 1280 1545" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
+            <path d="M1500 1450 Q1520 1440 1540 1445 Q1550 1448 1560 1445 Q1570 1442 1580 1445" fill="none" stroke="currentColor" strokeWidth="0.9" strokeLinecap="round" />
+            <path d="M1800 1400 Q1820 1390 1840 1395 Q1850 1398 1860 1395 Q1870 1392 1880 1395 Q1890 1398 1900 1395 Q1910 1392 1920 1395" fill="none" stroke="currentColor" strokeWidth="1.1" strokeLinecap="round" />
+            <path d="M2100 1300 Q2120 1290 2140 1295 Q2150 1298 2160 1295 Q2170 1292 2180 1295" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
+            {/* Mid-layer dust */}
+            <circle cx="450" cy="1850" r="0.6" fill="currentColor" opacity="0.3" />
+            <circle cx="750" cy="1750" r="0.4" fill="currentColor" opacity="0.35" />
+            <circle cx="1050" cy="1650" r="0.5" fill="currentColor" opacity="0.25" />
+            <circle cx="1350" cy="1550" r="0.7" fill="currentColor" opacity="0.3" />
+            <circle cx="1650" cy="1450" r="0.4" fill="currentColor" opacity="0.4" />
+            <circle cx="1950" cy="1350" r="0.6" fill="currentColor" opacity="0.2" />
+            <ellipse cx="800" cy="1720" rx="1.5" ry="0.5" fill="currentColor" opacity="0.2" />
+            <ellipse cx="1400" cy="1520" rx="1.2" ry="0.4" fill="currentColor" opacity="0.25" />
           </g>
 
-          {/* Very foreground - detailed charcoal work */}
-          <g className="text-foreground/20">
-            <path d="M0 2000 L20 1000 Q220 800 420 900 T720 700 L820 800 Q1020 600 1220 700 T1520 500 L1620 600 Q1720 450 1820 500 L2000 450 L2000 2000 Z" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
-            <path d="M0 2000 L10 1050 Q210 850 410 950 T710 750 L810 850 Q1010 650 1210 750 T1510 550 L1610 650 Q1710 500 1810 550 L2000 500 L2000 2000 Z" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
-
-            {/* Highly detailed charcoal fragments */}
-            <path d="M150 900 Q170 890 190 895 Q200 898 210 895 Q220 892 230 895" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-            <path d="M450 700 Q470 690 490 695 Q500 698 510 695 Q520 692 530 695" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            <path d="M750 800 Q770 790 790 795 Q800 798 810 795 Q820 792 830 795" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-            <path d="M1050 600 Q1070 590 1090 595 Q1100 598 1110 595 Q1120 592 1130 595" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            <path d="M1350 700 Q1370 690 1390 695 Q1400 698 1410 695 Q1420 692 1430 695" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-            <path d="M1650 500 Q1670 490 1690 495 Q1700 498 1710 495 Q1720 492 1730 495" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-
-            {/* Charcoal dust and particles */}
-            <circle cx="300" cy="850" r="1" fill="currentColor" className="opacity-40" />
-            <circle cx="600" cy="750" r="0.8" fill="currentColor" className="opacity-50" />
-            <circle cx="900" cy="650" r="1.2" fill="currentColor" className="opacity-35" />
-            <circle cx="1200" cy="550" r="0.9" fill="currentColor" className="opacity-45" />
-            <circle cx="1500" cy="450" r="1.1" fill="currentColor" className="opacity-40" />
-            <circle cx="1800" cy="350" r="0.7" fill="currentColor" className="opacity-55" />
-
-            {/* Small charcoal smears */}
-            <ellipse cx="400" cy="820" rx="3" ry="1" fill="currentColor" className="opacity-30" />
-            <ellipse cx="700" cy="720" rx="2.5" ry="0.8" fill="currentColor" className="opacity-35" />
-            <ellipse cx="1000" cy="620" rx="3.5" ry="1.2" fill="currentColor" className="opacity-25" />
-            <ellipse cx="1300" cy="520" rx="2" ry="0.7" fill="currentColor" className="opacity-40" />
-            <ellipse cx="1600" cy="420" rx="4" ry="1.5" fill="currentColor" className="opacity-30" />
+          {/* Closer mid-ground - increasing detail */}
+          <g className="text-foreground/25">
+            <path d="M0 2500 L40 1700 C160 1500 320 1550 480 1450 S880 1300 1040 1350 C1200 1250 1360 1300 1520 1200 S1920 1050 2080 1100 C2240 1000 2400 1050 2500 950 C2500 2500 Z" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M0 2500 L25 1750 C145 1550 305 1600 465 1500 S865 1350 1025 1400 C1185 1300 1345 1350 1505 1250 S1905 1100 2065 1150 C2225 1050 2385 1100 2495 1050 C2500 2500 Z" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+            {/* Detailed fragments */}
+            <path d="M200 1600 Q220 1590 240 1595 Q250 1598 260 1595 Q270 1592 280 1595 Q290 1598 300 1595" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            <path d="M500 1500 Q520 1490 540 1495 Q550 1498 560 1495 Q570 1492 580 1495 Q590 1498 600 1495" fill="none" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
+            <path d="M800 1400 Q820 1390 840 1395 Q850 1398 860 1395 Q870 1392 880 1395 Q890 1398 900 1395" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+            <path d="M1100 1350 Q1120 1340 1140 1345 Q1150 1348 1160 1345 Q1170 1342 1180 1345 Q1190 1348 1200 1345" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+            <path d="M1400 1250 Q1420 1240 1440 1245 Q1450 1248 1460 1245 Q1470 1242 1480 1245 Q1490 1248 1500 1245" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
+            <path d="M1700 1200 Q1720 1190 1740 1195 Q1750 1198 1760 1195 Q1770 1192 1780 1195 Q1790 1198 1800 1195" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+            <path d="M2000 1100 Q2020 1090 2040 1095 Q2050 1098 2060 1095 Q2070 1092 2080 1095 Q2090 1098 2100 1095 Q2110 1092 2120 1095 Q2130 1098 2140 1095 Q2150 1092 2160 1095 Q2170 1098 2180 1095 Q2190 1092 2200 1095" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+            <path d="M2300 1050 Q2320 1040 2340 1045 Q2350 1048 2360 1045 Q2370 1042 2380 1045 Q2390 1048 2400 1045" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            {/* More dust and smears */}
+            <circle cx="350" cy="1650" r="0.8" fill="currentColor" opacity="0.4" />
+            <circle cx="650" cy="1550" r="0.5" fill="currentColor" opacity="0.5" />
+            <circle cx="950" cy="1450" r="0.7" fill="currentColor" opacity="0.35" />
+            <circle cx="1250" cy="1350" r="0.9" fill="currentColor" opacity="0.45" />
+            <circle cx="1550" cy="1250" r="0.6" fill="currentColor" opacity="0.4" />
+            <circle cx="1850" cy="1150" r="0.8" fill="currentColor" opacity="0.3" />
+            <circle cx="2150" cy="1050" r="0.5" fill="currentColor" opacity="0.55" />
+            <ellipse cx="500" cy="1520" rx="2" ry="0.6" fill="currentColor" opacity="0.25" />
+            <ellipse cx="900" cy="1420" rx="1.8" ry="0.5" fill="currentColor" opacity="0.3" />
+            <ellipse cx="1300" cy="1320" rx="2.5" ry="0.8" fill="currentColor" opacity="0.2" />
+            <ellipse cx="1700" cy="1220" rx="2.2" ry="0.7" fill="currentColor" opacity="0.35" />
+            <ellipse cx="2100" cy="1120" rx="1.5" ry="0.4" fill="currentColor" opacity="0.4" />
           </g>
 
-          {/* Broken charcoal pieces and smudges */}
-          <g className="text-foreground/6">
-            <path d="M350 950 Q370 940 390 945" fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" />
-            <path d="M650 850 Q670 840 690 845" fill="none" stroke="currentColor" strokeWidth="0.6" strokeLinecap="round" />
-            <path d="M950 750 Q970 740 990 745" fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" />
-            <path d="M1250 650 Q1270 640 1290 645" fill="none" stroke="currentColor" strokeWidth="0.6" strokeLinecap="round" />
-            <path d="M1550 550 Q1570 540 1590 545" fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" />
-            <path d="M1850 450 Q1870 440 1890 445" fill="none" stroke="currentColor" strokeWidth="0.6" strokeLinecap="round" />
+          {/* Foreground mountains - bold and prominent */}
+          <g className="text-foreground/35">
+            <path d="M0 2500 L20 1500 C140 1300 280 1350 440 1250 S840 1100 1000 1150 C1160 1050 1320 1100 1480 1000 S1880 850 2040 900 C2200 800 2360 850 2520 750 C2500 2500 Z" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M0 2500 L15 1550 C135 1350 275 1400 435 1300 S835 1150 995 1200 C1155 1100 1315 1150 1475 1050 S1875 900 2035 950 C2195 850 2355 900 2465 850 C2500 2500 Z" fill="none" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" strokeLinejoin="round" />
+            {/* Prominent fragments */}
+            <path d="M100 1400 Q120 1390 140 1395 Q150 1398 160 1395 Q170 1392 180 1395 Q190 1398 200 1395 Q210 1392 220 1395" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M300 1300 Q320 1290 340 1295 Q350 1298 360 1295 Q370 1292 380 1295 Q390 1298 400 1295 Q410 1292 420 1295" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <path d="M600 1200 Q620 1190 640 1195 Q650 1198 660 1195 Q670 1192 680 1195 Q690 1198 700 1195 Q710 1192 720 1195" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" />
+            <path d="M900 1150 Q920 1140 940 1145 Q950 1148 960 1145 Q970 1142 980 1145 Q990 1148 1000 1145 Q1010 1142 1020 1145" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+            <path d="M1200 1100 Q1220 1090 1240 1095 Q1250 1098 1260 1095 Q1270 1092 1280 1095 Q1290 1098 1300 1095 Q1310 1092 1320 1095" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+            <path d="M1500 1050 Q1520 1040 1540 1045 Q1550 1048 1560 1045 Q1570 1042 1580 1045 Q1590 1048 1600 1045 Q1610 1042 1620 1045" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" />
+            <path d="M1800 1000 Q1820 990 1840 995 Q1850 998 1860 995 Q1870 992 1880 995 Q1890 998 1900 995 Q1910 992 1920 995" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" />
+            <path d="M2100 950 Q2120 940 2140 945 Q2150 948 2160 945 Q2170 942 2180 945 Q2190 948 2200 945 Q2210 942 2220 945" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" />
+            <path d="M2400 900 Q2420 890 2440 895 Q2450 898 2460 895 Q2470 892 2480 895" fill="none" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
+            {/* Foreground dust and smears */}
+            <circle cx="250" cy="1600" r="1" fill="currentColor" opacity="0.5" />
+            <circle cx="550" cy="1500" r="0.8" fill="currentColor" opacity="0.6" />
+            <circle cx="850" cy="1400" r="1.2" fill="currentColor" opacity="0.4" />
+            <circle cx="1150" cy="1300" r="0.9" fill="currentColor" opacity="0.55" />
+            <circle cx="1450" cy="1200" r="1.1" fill="currentColor" opacity="0.45" />
+            <circle cx="1750" cy="1100" r="1" fill="currentColor" opacity="0.5" />
+            <circle cx="2050" cy="1000" r="0.7" fill="currentColor" opacity="0.65" />
+            <circle cx="2350" cy="900" r="0.9" fill="currentColor" opacity="0.4" />
+            <ellipse cx="400" cy="1550" rx="3" ry="1" fill="currentColor" opacity="0.35" />
+            <ellipse cx="700" cy="1450" rx="2.5" ry="0.8" fill="currentColor" opacity="0.4" />
+            <ellipse cx="1000" cy="1350" rx="3.5" ry="1.2" fill="currentColor" opacity="0.3" />
+            <ellipse cx="1300" cy="1250" rx="2.8" ry="0.9" fill="currentColor" opacity="0.45" />
+            <ellipse cx="1600" cy="1150" rx="3.2" ry="1.1" fill="currentColor" opacity="0.35" />
+            <ellipse cx="1900" cy="1050" rx="2.2" ry="0.7" fill="currentColor" opacity="0.5" />
+            <ellipse cx="2200" cy="950" rx="4" ry="1.3" fill="currentColor" opacity="0.25" />
+          </g>
+
+          {/* Very foreground - bold, prominent charcoal */}
+          <g className="text-foreground/45">
+            <path d="M0 2500 L5 1300 C125 1100 265 1150 425 1050 S825 900 985 950 C1145 850 1305 900 1465 800 S1865 650 2025 700 C2185 600 2345 650 2455 550 C2500 2500 Z" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M0 2500 L3 1150 C123 950 263 1000 423 900 S823 750 983 800 C1143 700 1303 750 1463 650 S1863 500 2023 550 C2183 450 2343 500 2453 400 C2500 2500 Z" fill="none" stroke="currentColor" strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" />
+            {/* Bold, detailed fragments */}
+            <path d="M50 1200 Q70 1190 90 1195 Q100 1198 110 1195 Q120 1192 130 1195 Q140 1198 150 1195 Q160 1192 170 1195 Q180 1198 190 1195" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+            <path d="M250 1100 Q270 1090 290 1095 Q300 1098 310 1095 Q320 1092 330 1095 Q340 1098 350 1095 Q360 1092 370 1095 Q380 1098 390 1095 Q400 1092 410 1095 Q420 1098 430 1095" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M450 1050 Q470 1040 490 1045 Q500 1048 510 1045 Q520 1042 530 1045 Q540 1048 550 1045 Q560 1042 570 1045 Q580 1048 590 1045" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" />
+            <path d="M650 1000 Q670 990 690 995 Q700 998 710 995 Q720 992 730 995 Q740 998 750 995 Q760 992 770 995 Q780 998 790 995" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" />
+            <path d="M850 950 Q870 940 890 945 Q900 948 910 945 Q920 942 930 945 Q940 948 950 945 Q960 942 970 945 Q980 948 990 945" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+            <path d="M1050 900 Q1070 890 1090 895 Q1100 898 1110 895 Q1120 892 1130 895 Q1140 898 1150 895 Q1160 892 1170 895 Q1180 898 1190 895" fill="none" stroke="currentColor" strokeWidth="2.7" strokeLinecap="round" />
+            <path d="M1250 850 Q1270 840 1290 845 Q1300 848 1310 845 Q1320 842 1330 845 Q1340 848 1350 845 Q1360 842 1370 845 Q1380 848 1390 845" fill="none" stroke="currentColor" strokeWidth="3.1" strokeLinecap="round" />
+            <path d="M1450 800 Q1470 790 1490 795 Q1500 798 1510 795 Q1520 792 1530 795 Q1540 798 1550 795 Q1560 792 1570 795 Q1580 798 1590 795" fill="none" stroke="currentColor" strokeWidth="2.9" strokeLinecap="round" />
+            <path d="M1650 750 Q1670 740 1690 745 Q1700 748 1710 745 Q1720 742 1730 745 Q1740 748 1750 745 Q1760 742 1770 745 Q1780 748 1790 745" fill="none" stroke="currentColor" strokeWidth="3.3" strokeLinecap="round" />
+            <path d="M1850 700 Q1870 690 1890 695 Q1900 698 1910 695 Q1920 692 1930 695 Q1940 698 1950 695 Q1960 692 1970 695 Q1980 698 1990 695" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" />
+            <path d="M2050 650 Q2070 640 2090 645 Q2100 648 2110 645 Q2120 642 2130 645 Q2140 648 2150 645 Q2160 642 2170 645 Q2180 648 2190 645" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" />
+            <path d="M2250 600 Q2270 590 2290 595 Q2300 598 2310 595 Q2320 592 2330 595 Q2340 598 2350 595 Q2360 592 2370 595 Q2380 598 2390 595" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" />
+            {/* Very foreground dust and smears */}
+            <circle cx="150" cy="1400" r="1.5" fill="currentColor" opacity="0.6" />
+            <circle cx="450" cy="1300" r="1.2" fill="currentColor" opacity="0.7" />
+            <circle cx="750" cy="1200" r="1.4" fill="currentColor" opacity="0.5" />
+            <circle cx="1050" cy="1100" r="1.3" fill="currentColor" opacity="0.65" />
+            <circle cx="1350" cy="1000" r="1.6" fill="currentColor" opacity="0.55" />
+            <circle cx="1650" cy="900" r="1.1" fill="currentColor" opacity="0.6" />
+            <circle cx="1950" cy="800" r="1.5" fill="currentColor" opacity="0.45" />
+            <circle cx="2250" cy="700" r="1.2" fill="currentColor" opacity="0.7" />
+            <circle cx="2450" cy="600" r="1" fill="currentColor" opacity="0.5" />
+            <ellipse cx="300" cy="1250" rx="4" ry="1.5" fill="currentColor" opacity="0.4" />
+            <ellipse cx="600" cy="1150" rx="3.5" ry="1.2" fill="currentColor" opacity="0.45" />
+            <ellipse cx="900" cy="1050" rx="4.5" ry="1.5" fill="currentColor" opacity="0.35" />
+            <ellipse cx="1200" cy="950" rx="3.8" ry="1.3" fill="currentColor" opacity="0.5" />
+            <ellipse cx="1500" cy="850" rx="4.2" ry="1.4" fill="currentColor" opacity="0.4" />
+            <ellipse cx="1800" cy="750" rx="3.2" ry="1.1" fill="currentColor" opacity="0.55" />
+            <ellipse cx="2100" cy="650" rx="5" ry="1.8" fill="currentColor" opacity="0.3" />
+            <ellipse cx="2400" cy="550" rx="3.5" ry="1.2" fill="currentColor" opacity="0.45" />
+          </g>
+
+          {/* Ultra-foreground - dominant charcoal presence */}
+          <g className="text-foreground/50">
+            <path d="M0 2500 L5 1100 C125 900 265 950 425 850 S825 700 985 750 C1145 650 1305 700 1465 600 S1865 450 2025 500 C2185 400 2345 450 2455 350 C2500 2500 Z" fill="none" stroke="currentColor" strokeWidth="7" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M0 2500 L3 1150 C123 950 263 1000 423 900 S823 750 983 800 C1143 700 1303 750 1463 650 S1863 500 2023 550 C2183 450 2343 500 2453 400 C2500 2500 Z" fill="none" stroke="currentColor" strokeWidth="6.5" strokeLinecap="round" strokeLinejoin="round" />
+            {/* Dominant, bold fragments */}
+            <path d="M25 1000 Q45 990 65 995 Q75 998 85 995 Q95 992 105 995 Q115 998 125 995 Q135 992 145 995 Q155 998 165 995" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
+            <path d="M225 900 Q245 890 265 895 Q275 898 285 895 Q295 892 305 895 Q315 898 325 895 Q335 892 345 895 Q355 898 365 895" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+            <path d="M425 850 Q445 840 465 845 Q475 848 485 845 Q495 842 505 845 Q515 848 525 845 Q535 842 545 845 Q555 848 565 845" fill="none" stroke="currentColor" strokeWidth="3.8" strokeLinecap="round" />
+            <path d="M625 800 Q645 790 665 795 Q675 798 685 795 Q695 792 705 795 Q715 798 725 795 Q735 792 745 795 Q755 798 765 795" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" />
+            <path d="M825 750 Q845 740 865 745 Q875 748 885 745 Q895 742 905 745 Q915 748 925 745 Q935 742 945 745 Q955 748 965 745" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" />
+            <path d="M1025 700 Q1045 690 1065 695 Q1075 698 1085 695 Q1095 692 1105 695 Q1115 698 1125 695 Q1135 692 1145 695 Q1155 698 1165 695" fill="none" stroke="currentColor" strokeWidth="3.3" strokeLinecap="round" />
+            <path d="M1225 650 Q1245 640 1265 645 Q1275 648 1285 645 Q1295 642 1305 645 Q1315 648 1325 645 Q1335 642 1345 645 Q1355 648 1365 645" fill="none" stroke="currentColor" strokeWidth="3.9" strokeLinecap="round" />
+            <path d="M1425 600 Q1445 590 1465 595 Q1475 598 1485 595 Q1495 592 1505 595 Q1515 598 1525 595 Q1535 592 1545 595 Q1555 598 1565 595" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" />
+            <path d="M1625 550 Q1645 540 1665 545 Q1675 548 1685 545 Q1695 542 1705 545 Q1715 548 1725 545 Q1735 542 1745 545 Q1755 548 1765 545" fill="none" stroke="currentColor" strokeWidth="3.7" strokeLinecap="round" />
+            <path d="M1825 500 Q1845 490 1865 495 Q1875 498 1885 495 Q1895 492 1905 495 Q1915 498 1925 495 Q1935 492 1945 495 Q1955 498 1965 495" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
+            <path d="M2025 450 Q2045 440 2065 445 Q2075 448 2085 445 Q2095 442 2105 445 Q2115 448 2125 445 Q2135 442 2145 445 Q2155 448 2165 445" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+            <path d="M2225 400 Q2245 390 2265 395 Q2275 398 2285 395 Q2295 392 2305 395 Q2315 398 2325 395 Q2335 392 2345 395 Q2355 398 2365 395" fill="none" stroke="currentColor" strokeWidth="3.6" strokeLinecap="round" />
+            <path d="M2425 350 Q2445 340 2465 345 Q2475 348 2485 345" fill="none" stroke="currentColor" strokeWidth="3.8" strokeLinecap="round" />
+            {/* Ultra-foreground dust, smears, splashes */}
+            <circle cx="100" cy="1200" r="2" fill="currentColor" opacity="0.7" />
+            <circle cx="400" cy="1100" r="1.8" fill="currentColor" opacity="0.8" />
+            <circle cx="700" cy="1000" r="2.2" fill="currentColor" opacity="0.6" />
+            <circle cx="1000" cy="900" r="1.9" fill="currentColor" opacity="0.75" />
+            <circle cx="1300" cy="800" r="2.1" fill="currentColor" opacity="0.65" />
+            <circle cx="1600" cy="700" r="1.7" fill="currentColor" opacity="0.7" />
+            <circle cx="1900" cy="600" r="2.3" fill="currentColor" opacity="0.55" />
+            <circle cx="2200" cy="500" r="1.8" fill="currentColor" opacity="0.8" />
+            <circle cx="2400" cy="400" r="1.5" fill="currentColor" opacity="0.6" />
+            <circle cx="2450" cy="300" r="2" fill="currentColor" opacity="0.7" />
+            <ellipse cx="250" cy="1050" rx="5" ry="2" fill="currentColor" opacity="0.5" />
+            <ellipse cx="550" cy="950" rx="4.5" ry="1.5" fill="currentColor" opacity="0.55" />
+            <ellipse cx="850" cy="850" rx="5.5" ry="2" fill="currentColor" opacity="0.45" />
+            <ellipse cx="1150" cy="750" rx="4.8" ry="1.6" fill="currentColor" opacity="0.6" />
+            <ellipse cx="1450" cy="650" rx="5.2" ry="1.8" fill="currentColor" opacity="0.5" />
+            <ellipse cx="1750" cy="550" rx="4.2" ry="1.4" fill="currentColor" opacity="0.65" />
+            <ellipse cx="2050" cy="450" rx="6" ry="2.2" fill="currentColor" opacity="0.4" />
+            <ellipse cx="2350" cy="350" rx="4.5" ry="1.5" fill="currentColor" opacity="0.55" />
+            <ellipse cx="2480" cy="250" rx="3.8" ry="1.2" fill="currentColor" opacity="0.6" />
+            {/* Charcoal splashes - black background reveals */}
+            <ellipse cx="300" cy="1000" rx="8" ry="3" fill="background" opacity="0.8" />
+            <ellipse cx="600" cy="900" rx="7" ry="2.5" fill="background" opacity="0.7" />
+            <ellipse cx="900" cy="800" rx="9" ry="3.5" fill="background" opacity="0.75" />
+            <ellipse cx="1200" cy="700" rx="6.5" ry="2" fill="background" opacity="0.65" />
+            <ellipse cx="1500" cy="600" rx="8.5" ry="3" fill="background" opacity="0.8" />
+            <ellipse cx="1800" cy="500" rx="7.5" ry="2.8" fill="background" opacity="0.7" />
+            <ellipse cx="2100" cy="400" rx="10" ry="4" fill="background" opacity="0.6" />
+            <ellipse cx="2400" cy="300" rx="6" ry="2" fill="background" opacity="0.75" />
           </g>
         </svg>
       </div>
 
-      {/* Scrolling charcoal effect */}
+      {/* Enhanced scrolling charcoal effect - 10 pieces */}
       {charcoalActive && (
         <div className="absolute inset-0 pointer-events-none">
-          <svg viewBox="0 0 2000 2000" className="w-full h-full">
-            {/* Random charcoal pieces that appear during scroll */}
-            <g className="text-foreground/25 animate-charcoal-fall-1">
-              <path d="M1200 0 Q1210 -10 1220 0 Q1230 10 1240 0" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
-              <circle cx="1220" cy="5" r="1.5" fill="currentColor" className="opacity-60" />
+          <svg viewBox="0 0 2500 2500" className="w-full h-full">
+            {/* Piece 1 - Long thick fragment */}
+            <g className="text-foreground/30 animate-charcoal-fall-1">
+              <path d="M1300 0 Q1310 -15 1320 0 Q1330 15 1340 0 Q1350 -10 1360 0" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+              <circle cx="1330" cy="5" r="2" fill="currentColor" className="opacity-70" />
+              <circle cx="1355" cy="-3" r="1.2" fill="currentColor" className="opacity-50" />
             </g>
 
-            <g className="text-foreground/30 animate-charcoal-fall-2">
-              <path d="M800 0 Q810 -8 820 0 Q830 8 840 0" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
-              <circle cx="825" cy="3" r="1" fill="currentColor" className="opacity-50" />
+            {/* Piece 2 - Curved fragment */}
+            <g className="text-foreground/35 animate-charcoal-fall-2">
+              <path d="M900 0 Q910 -12 920 0 Q930 12 940 0 Q950 -8 960 0" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
+              <circle cx="925" cy="4" r="1.5" fill="currentColor" className="opacity-60" />
             </g>
 
-            <g className="text-foreground/20 animate-charcoal-fall-3">
-              <path d="M1600 0 Q1610 -12 1620 0 Q1630 12 1640 0" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
-              <circle cx="1625" cy="7" r="2" fill="currentColor" className="opacity-40" />
-              <circle cx="1635" cy="2" r="0.8" fill="currentColor" className="opacity-60" />
+            {/* Piece 3 - Jagged piece with multiple breaks */}
+            <g className="text-foreground/25 animate-charcoal-fall-3">
+              <path d="M1700 0 Q1710 -18 1720 0 Q1730 18 1740 0 Q1750 -12 1760 0 Q1770 12 1780 0" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" />
+              <circle cx="1735" cy="8" r="2.5" fill="currentColor" className="opacity-45" />
+              <circle cx="1755" cy="2" r="1.8" fill="currentColor" className="opacity-55" />
+              <circle cx="1775" cy="-5" r="1" fill="currentColor" className="opacity-65" />
             </g>
 
-            <g className="text-foreground/35 animate-charcoal-fall-4">
-              <path d="M400 0 Q410 -6 420 0 Q430 6 440 0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            {/* Piece 4 - Small dust cloud */}
+            <g className="text-foreground/40 animate-charcoal-fall-4">
+              <circle cx="500" cy="0" r="3" fill="currentColor" className="opacity-80" />
+              <circle cx="520" cy="-2" r="2" fill="currentColor" className="opacity-60" />
+              <circle cx="540" cy="3" r="1.5" fill="currentColor" className="opacity-70" />
             </g>
 
-            <g className="text-foreground/25 animate-charcoal-fall-5">
-              <path d="M1800 0 Q1810 -15 1820 0 Q1830 15 1840 0" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
-              <circle cx="1825" cy="8" r="1.8" fill="currentColor" className="opacity-45" />
-              <circle cx="1835" cy="-2" r="1.2" fill="currentColor" className="opacity-55" />
+            {/* Piece 5 - Long thin fragment */}
+            <g className="text-foreground/28 animate-charcoal-fall-5">
+              <path d="M2000 0 Q2010 -20 2020 0 Q2030 20 2040 0 Q2050 -15 2060 0 Q2070 15 2080 0" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+              <circle cx="2025" cy="7" r="1.8" fill="currentColor" className="opacity-50" />
+              <circle cx="2045" cy="1" r="1.3" fill="currentColor" className="opacity-60" />
+              <circle cx="2065" cy="-4" r="1.1" fill="currentColor" className="opacity-55" />
+            </g>
+
+            {/* Piece 6 - Irregular shaped fragment */}
+            <g className="text-foreground/32 animate-charcoal-fall-6">
+              <path d="M300 0 Q310 -10 320 0 Q330 10 340 0 Q350 -5 360 0 Q370 5 380 0 Q390 -8 400 0" fill="none" stroke="currentColor" strokeWidth="3.8" strokeLinecap="round" />
+              <circle cx="350" cy="2" r="1.9" fill="currentColor" className="opacity-65" />
+            </g>
+
+            {/* Piece 7 - Cluster of small pieces */}
+            <g className="text-foreground/24 animate-charcoal-fall-7">
+              <path d="M1100 0 Q1110 -9 1120 0 Q1130 9 1140 0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+              <circle cx="1130" cy="3" r="1.2" fill="currentColor" className="opacity-40" />
+              <circle cx="1150" cy="-1" r="0.8" fill="currentColor" className="opacity-50" />
+              <circle cx="1170" cy="4" r="0.6" fill="currentColor" className="opacity-60" />
+            </g>
+
+            {/* Piece 8 - Wide flat fragment */}
+            <g className="text-foreground/38 animate-charcoal-fall-8">
+              <path d="M1500 0 Q1510 -6 1520 0 Q1530 6 1540 0 Q1550 -4 1560 0 Q1570 4 1580 0" fill="none" stroke="currentColor" strokeWidth="4.5" strokeLinecap="round" />
+              <circle cx="1545" cy="1.5" r="2.2" fill="currentColor" className="opacity-75" />
+            </g>
+
+            {/* Piece 9 - Curved with multiple breaks */}
+            <g className="text-foreground/26 animate-charcoal-fall-9">
+              <path d="M600 0 Q610 -14 620 0 Q630 14 640 0 Q650 -10 660 0 Q670 10 680 0 Q690 -12 700 0" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" />
+              <circle cx="650" cy="6" r="1.6" fill="currentColor" className="opacity-45" />
+              <circle cx="670" cy="-2" r="1.4" fill="currentColor" className="opacity-55" />
+            </g>
+
+            {/* Piece 10 - Small sharp fragment */}
+            <g className="text-foreground/33 animate-charcoal-fall-10">
+              <path d="M2400 0 Q2410 -7 2420 0 Q2430 7 2440 0" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" />
+              <circle cx="2430" cy="2.5" r="1.3" fill="currentColor" className="opacity-70" />
+            </g>
+          </svg>
+        </div>
+      )}
+
+      {/* Enhanced scroll charcoal effect with wind drift */}
+      {charcoalActive && (
+        <div className="absolute inset-0 pointer-events-none">
+          <svg viewBox="0 0 2500 2500" className="w-full h-full">
+            {/* Enhanced falling pieces with wind-like horizontal drift */}
+            <g className="text-foreground/30 animate-charcoal-fall-enhanced-1">
+              <path d="M1250 0 Q1260 -16 1270 0 Q1280 16 1290 0 Q1300 -12 1310 0 Q1320 12 1330 0" fill="none" stroke="currentColor" strokeWidth="4.2" strokeLinecap="round" />
+              <circle cx="1280" cy="6" r="2.1" fill="currentColor" className="opacity-75" />
+              <circle cx="1305" cy="-1" r="1.5" fill="currentColor" className="opacity-60" />
+            </g>
+
+            <g className="text-foreground/35 animate-charcoal-fall-enhanced-2">
+              <path d="M850 0 Q860 -13 870 0 Q880 13 890 0 Q900 -9 910 0 Q920 9 930 0 Q940 -11 950 0" fill="none" stroke="currentColor" strokeWidth="3.8" strokeLinecap="round" />
+              <circle cx="880" cy="4" r="1.8" fill="currentColor" className="opacity-70" />
+            </g>
+
+            <g className="text-foreground/28 animate-charcoal-fall-enhanced-3">
+              <path d="M1750 0 Q1760 -19 1770 0 Q1780 19 1790 0 Q1800 -14 1810 0 Q1820 14 1830 0 Q1840 -10 1850 0 Q1860 10 1870 0" fill="none" stroke="currentColor" strokeWidth="5.2" strokeLinecap="round" />
+              <circle cx="1790" cy="9" r="2.8" fill="currentColor" className="opacity-50" />
+              <circle cx="1815" cy="3" r="2" fill="currentColor" className="opacity-65" />
+              <circle cx="1835" cy="-4" r="1.2" fill="currentColor" className="opacity-75" />
+            </g>
+
+            <g className="text-foreground/42 animate-charcoal-fall-enhanced-4">
+              <circle cx="550" cy="0" r="3.5" fill="currentColor" className="opacity-85" />
+              <circle cx="575" cy="-3" r="2.5" fill="currentColor" className="opacity-70" />
+              <circle cx="600" cy="5" r="2" fill="currentColor" className="opacity-80" />
+              <circle cx="625" cy="-1" r="1.5" fill="currentColor" className="opacity-60" />
+            </g>
+
+            <g className="text-foreground/26 animate-charcoal-fall-enhanced-5">
+              <path d="M2100 0 Q2110 -22 2120 0 Q2130 22 2140 0 Q2150 -17 2160 0 Q2170 17 2180 0 Q2190 -13 2200 0 Q2210 13 2220 0" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+              <circle cx="2135" cy="10" r="2.2" fill="currentColor" className="opacity-55" />
+              <circle cx="2155" cy="4" r="1.7" fill="currentColor" className="opacity-65" />
+              <circle cx="2175" cy="-2" r="1.4" fill="currentColor" className="opacity-70" />
+            </g>
+
+            <g className="text-foreground/31 animate-charcoal-fall-enhanced-6">
+              <path d="M350 0 Q360 -11 370 0 Q380 11 390 0 Q400 -7 410 0 Q420 7 430 0 Q440 -9 450 0" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
+              <circle cx="400" cy="3" r="1.9" fill="currentColor" className="opacity-65" />
+            </g>
+
+            <g className="text-foreground/24 animate-charcoal-fall-enhanced-7">
+              <path d="M1150 0 Q1160 -9 1170 0 Q1180 9 1190 0 Q1200 -6 1210 0 Q1220 6 1230 0 Q1240 -8 1250 0" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+              <circle cx="1205" cy="2" r="1.3" fill="currentColor" className="opacity-45" />
+              <circle cx="1225" cy="-1" r="1" fill="currentColor" className="opacity-55" />
+            </g>
+
+            <g className="text-foreground/39 animate-charcoal-fall-enhanced-8">
+              <path d="M1550 0 Q1560 -7 1570 0 Q1580 7 1590 0 Q1600 -5 1610 0 Q1620 5 1630 0 Q1640 -6 1650 0" fill="none" stroke="currentColor" strokeWidth="4.8" strokeLinecap="round" />
+              <circle cx="1605" cy="1.8" r="2.4" fill="currentColor" className="opacity-80" />
+            </g>
+
+            <g className="text-foreground/29 animate-charcoal-fall-enhanced-9">
+              <path d="M650 0 Q660 -15 670 0 Q680 15 690 0 Q700 -11 710 0 Q720 11 730 0 Q740 -13 750 0 Q760 13 770 0" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" />
+              <circle cx="705" cy="6" r="1.7" fill="currentColor" className="opacity-60" />
+              <circle cx="725" cy="0" r="1.4" fill="currentColor" className="opacity-70" />
+            </g>
+
+            <g className="text-foreground/34 animate-charcoal-fall-enhanced-10">
+              <path d="M2350 0 Q2360 -8 2370 0 Q2380 8 2390 0 Q2400 -6 2410 0 Q2420 6 2430 0" fill="none" stroke="currentColor" strokeWidth="3.1" strokeLinecap="round" />
+              <circle cx="2385" cy="3" r="1.6" fill="currentColor" className="opacity-75" />
             </g>
           </svg>
         </div>

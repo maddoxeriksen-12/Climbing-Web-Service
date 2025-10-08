@@ -155,6 +155,19 @@
   body {
     @apply bg-background text-foreground;
     font-feature-settings: "rlig" 1, "calt" 1;
+    /* Mountain background pattern */
+    background-image:
+      linear-gradient(135deg, transparent 25%, rgba(16, 185, 129, 0.03) 25%, rgba(16, 185, 129, 0.03) 50%, transparent 50%, transparent 75%, rgba(16, 185, 129, 0.03) 75%, rgba(16, 185, 129, 0.03)),
+      url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 100 L20 60 L40 75 L60 40 L80 55 L100 20 L100 100 Z' fill='rgba(16, 185, 129, 0.02)' /%3E%3Cpath d='M0 100 L15 75 L35 85 L55 55 L75 65 L95 35 L100 100 Z' fill='rgba(5, 150, 105, 0.03)' /%3E%3C/svg%3E");
+    background-size: 50px 50px, 200px 200px;
+    background-position: 0 0, 0 0;
+  }
+
+  .dark body {
+    background-image:
+      linear-gradient(135deg, transparent 25%, rgba(16, 185, 129, 0.02) 25%, rgba(16, 185, 129, 0.02) 50%, transparent 50%, transparent 75%, rgba(16, 185, 129, 0.02) 75%, rgba(16, 185, 129, 0.02)),
+      url("data:image/svg+xml,%3Csvg width='100' height='100' viewBox='0 0 100 100' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 100 L20 60 L40 75 L60 40 L80 55 L100 20 L100 100 Z' fill='rgba(16, 185, 129, 0.015)' /%3E%3Cpath d='M0 100 L15 75 L35 85 L55 55 L75 65 L95 35 L100 100 Z' fill='rgba(5, 150, 105, 0.02)' /%3E%3C/svg%3E");
+    background-size: 50px 50px, 200px 200px;
   }
 }
 
@@ -193,6 +206,31 @@
 
   .animate-scale-in {
     animation: scale-in 0.2s ease-out;
+  }
+
+  /* Mountain-themed backgrounds for climbing journal */
+  .bg-mountains-light {
+    background: linear-gradient(180deg,
+      rgba(236, 253, 245, 0.8) 0%,
+      rgba(209, 250, 229, 0.6) 50%,
+      rgba(167, 243, 208, 0.4) 100%
+    ),
+    url("data:image/svg+xml,%3Csvg width='1200' height='400' viewBox='0 0 1200 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 400 L150 200 L300 280 L450 120 L600 240 L750 80 L900 200 L1050 160 L1200 280 L1200 400 Z' fill='rgba(16, 185, 129, 0.08)' /%3E%3Cpath d='M0 400 L100 260 L250 320 L400 180 L550 280 L700 140 L850 240 L1000 200 L1150 300 L1200 400 Z' fill='rgba(5, 150, 105, 0.12)' /%3E%3Cpath d='M0 400 L80 300 L200 340 L350 220 L500 300 L650 180 L800 260 L950 220 L1100 320 L1200 400 Z' fill='rgba(4, 120, 87, 0.15)' /%3E%3C/svg%3E");
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+  }
+
+  .bg-mountains-dark {
+    background: linear-gradient(180deg,
+      rgba(6, 78, 59, 0.15) 0%,
+      rgba(4, 120, 87, 0.1) 50%,
+      rgba(6, 95, 70, 0.08) 100%
+    ),
+    url("data:image/svg+xml,%3Csvg width='1200' height='400' viewBox='0 0 1200 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 400 L150 200 L300 280 L450 120 L600 240 L750 80 L900 200 L1050 160 L1200 280 L1200 400 Z' fill='rgba(16, 185, 129, 0.06)' /%3E%3Cpath d='M0 400 L100 260 L250 320 L400 180 L550 280 L700 140 L850 240 L1000 200 L1150 300 L1200 400 Z' fill='rgba(5, 150, 105, 0.08)' /%3E%3Cpath d='M0 400 L80 300 L200 340 L350 220 L500 300 L650 180 L800 260 L950 220 L1100 320 L1200 400 Z' fill='rgba(4, 120, 87, 0.1)' /%3E%3C/svg%3E");
+    background-size: cover;
+    background-position: center bottom;
+    background-repeat: no-repeat;
   }
 
   .animate-charcoal-fall-1 {
