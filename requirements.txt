@@ -1,0 +1,40 @@
+# Core dependencies from pyproject.toml
+aiohttp
+configparser
+python-dotenv
+future
+json_repair
+nano-vectordb
+networkx
+numpy
+pandas>=2.0.0
+pipmaster
+pydantic
+pypinyin
+setuptools
+tenacity
+tiktoken
+xlsxwriter>=3.1.0
+
+# API dependencies
+aiofiles
+ascii_colors
+asyncpg
+distro
+fastapi
+httpcore
+httpx
+jiter
+passlib[bcrypt]
+psutil
+PyJWT
+python-jose[cryptography]
+python-multipart
+pytz
+uvicorn
+
+# Web server
+gunicorn
+
+# Optional - add if using OpenAI
+openai
