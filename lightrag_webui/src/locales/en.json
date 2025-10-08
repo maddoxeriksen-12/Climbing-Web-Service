@@ -7,9 +7,9 @@
     "system": "System"
   },
   "header": {
-    "documents": "Documents",
-    "knowledgeGraph": "Knowledge Graph",
-    "retrieval": "Retrieval",
+    "documents": "Journal",
+    "knowledgeGraph": "Insights",
+    "retrieval": "Chat",
     "api": "API",
     "projectRepository": "Project Repository",
     "logout": "Logout",
@@ -112,7 +112,7 @@
       }
     },
     "documentManager": {
-      "title": "Document Management",
+      "title": "Journal Management",
       "scanButton": "Scan",
       "scanTooltip": "Scan and process documents in input folder, and also reprocess all failed documents",
       "retryFailedButton": "Retry",
@@ -172,7 +172,7 @@
   "graphPanel": {
     "dataIsTruncated": "Graph data is truncated to Max Nodes",
     "statusDialog": {
-      "title": "LightRAG Server Settings",
+      "title": "Climbing Journal Server Settings",
       "description": "View current system status and connection information"
     },
     "legend": "Legend",
