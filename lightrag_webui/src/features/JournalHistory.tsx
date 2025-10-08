@@ -265,8 +265,28 @@ export default function JournalHistory() {
   const [loading, setLoading] = useState(false)
   const [currentPrompt, setCurrentPrompt] = useState(0)
   const [showHistory, setShowHistory] = useState(false)
+  const [journalText, setJournalText] = useState('')
+  const [optOutSharing, setOptOutSharing] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const promptIntervalRef = useRef<NodeJS.Timeout | null>(null)
+
+  const handleSubmitEntry = useCallback(async () => {
+    if (!journalText.trim()) return
+
+    // In a real app, this would submit to the API
+    console.log('Submitting journal entry:', {
+      text: journalText,
+      optOutSharing,
+      timestamp: new Date().toISOString()
+    })
+
+    // Reset the form
+    setJournalText('')
+    setOptOutSharing(false)
+
+    // Optionally scroll to history or show success message
+    // For now, we'll just log it
+  }, [journalText, optOutSharing])
 
   const loadMoreEntries = useCallback(async () => {
     if (loading) return
@@ -381,23 +401,58 @@ export default function JournalHistory() {
               </p>
             </div>
 
-            {/* Rotating Message Box */}
-            <Card className="max-w-md w-full mb-8 shadow-apple-lg animate-scale-in">
-              <CardContent className="p-8 text-center">
-                <SparklesIcon className="h-8 w-8 mx-auto mb-4 text-primary animate-pulse" />
-                <p className="text-lg font-medium min-h-[3rem] flex items-center justify-center transition-all duration-500">
-                  {journalPrompts[currentPrompt]}
-                </p>
-                <div className="flex justify-center mt-4 space-x-2">
-                  {journalPrompts.map((_, index) => (
-                    <div
-                      key={index}
-                      className={cn(
-                        'w-2 h-2 rounded-full transition-all duration-300',
-                        index === currentPrompt ? 'bg-primary w-6' : 'bg-muted-foreground/30'
-                      )}
+            {/* Journal Entry Input Box */}
+            <Card className="max-w-2xl w-full mb-8 shadow-apple-lg animate-scale-in">
+              <CardContent className="p-6">
+                <div className="flex items-center justify-between mb-4">
+                  <div className="flex items-center gap-3">
+                    <SparklesIcon className="h-6 w-6 text-primary" />
+                    <span className="text-sm text-muted-foreground">
+                      {journalPrompts[currentPrompt]}
+                    </span>
+                  </div>
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    onClick={() => setCurrentPrompt((prev) => (prev + 1) % journalPrompts.length)}
+                    className="text-xs"
+                  >
+                    Next idea
+                  </Button>
+                </div>
+
+                <textarea
+                  value={journalText}
+                  onChange={(e) => setJournalText(e.target.value)}
+                  placeholder="Start writing your climbing session..."
+                  className="w-full h-32 p-4 border border-border rounded-lg resize-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200 bg-background text-foreground placeholder-muted-foreground"
+                  style={{ minHeight: '120px' }}
+                />
+
+                <div className="flex items-center justify-between mt-4">
+                  <div className="flex items-center gap-3">
+                    <input
+                      type="checkbox"
+                      id="opt-out-sharing"
+                      checked={optOutSharing}
+                      onChange={(e) => setOptOutSharing(e.target.checked)}
+                      className="rounded border-border text-primary focus:ring-primary/20"
                     />
-                  ))}
+                    <label
+                      htmlFor="opt-out-sharing"
+                      className="text-sm text-muted-foreground cursor-pointer select-none"
+                    >
+                      Opt out of journal sharing
+                    </label>
+                  </div>
+
+                  <Button
+                    onClick={handleSubmitEntry}
+                    disabled={!journalText.trim()}
+                    className="shadow-apple hover:shadow-apple-md"
+                  >
+                    Save Entry
+                  </Button>
                 </div>
               </CardContent>
             </Card>
