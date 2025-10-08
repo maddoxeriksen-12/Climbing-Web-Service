@@ -36,3 +36,26 @@ export const journalPromptExamples = [
   "How did you feel? Any injuries or soreness?",
   "What are your training goals for next session?"
 ]
+
+// Default query label (for settings store)
+export const defaultQueryLabel = "Default"
+
+// Health check interval in milliseconds (30 seconds)
+export const healthCheckInterval = 30000
+
+// UI Constants
+export const controlButtonVariant = "ghost"
+export const labelColorLightTheme = "#000000"
+export const labelColorDarkTheme = "#FFFFFF"
+export const dropdownDisplayLimit = 5
+
+// Search and History
+export const searchResultLimit = 20
+export const searchHistoryMaxItems = 10
+export const searchHistoryVersion = "1.0"
+
+// Supported file types for document upload
+export const supportedFileTypes = [
+  ".txt", ".md", ".pdf", ".doc", ".docx",
+  ".json", ".csv", ".xlsx", ".html"
+]

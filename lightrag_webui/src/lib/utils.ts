@@ -67,3 +67,22 @@ export function formatRelativeTime(date: Date | string): string {
     return then.toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' })
   }
 }
+
+/**
+ * Create auto-generated selectors for zustand store
+ */
+export function createSelectors<S extends object>(_store: S) {
+  const store = _store as any
+  store.use = {}
+  for (const k of Object.keys(store.getState())) {
+    ;(store.use as any)[k] = () => store((s: any) => s[k])
+  }
+  return store
+}
+
+/**
+ * Generate a random color in hex format
+ */
+export function randomColor(): string {
+  return '#' + Math.floor(Math.random() * 16777215).toString(16).padStart(6, '0')
+}
