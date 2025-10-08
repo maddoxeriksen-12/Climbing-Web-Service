@@ -13,8 +13,8 @@ from pathlib import Path
 project_dir = Path(__file__).resolve().parent
 sys.path.insert(0, str(project_dir))
 
-# Import the FastAPI application
-from lightrag.api.lightrag_server import app
+# Import the FastAPI application factory
+from lightrag.api.lightrag_server import get_application
 
 if __name__ == "__main__":
     # Get port from environment variable (Render provides this)
@@ -23,6 +23,8 @@ if __name__ == "__main__":
 
     print(f"Starting LightRAG server on {host}:{port}")
 
+    # Create the application instance
+    app = get_application()
     # Run the server with uvicorn
     uvicorn.run(
         app,
