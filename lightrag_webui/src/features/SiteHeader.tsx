@@ -21,8 +21,10 @@ function NavigationTab({ value, currentTab, children }: NavigationTabProps) {
     <TabsTrigger
       value={value}
       className={cn(
-        'cursor-pointer px-2 py-1 transition-all',
-        currentTab === value ? '!bg-emerald-400 !text-zinc-50' : 'hover:bg-background/60'
+        'cursor-pointer px-3 py-1.5 text-sm font-medium transition-all duration-200 rounded-md',
+        currentTab === value
+          ? 'bg-black text-white shadow-apple dark:bg-white dark:text-black'
+          : 'text-muted-foreground hover:text-foreground hover:bg-secondary/50'
       )}
     >
       {children}
@@ -32,11 +34,10 @@ function NavigationTab({ value, currentTab, children }: NavigationTabProps) {
 
 function TabsNavigation() {
   const currentTab = useSettingsStore.use.currentTab()
-  const { t } = useTranslation()
 
   return (
-    <div className="flex h-8 self-center">
-      <TabsList className="h-full gap-2">
+    <div className="flex h-full self-center">
+      <TabsList className="h-full gap-1 bg-transparent p-0">
         <NavigationTab value="documents" currentTab={currentTab}>
           Journal
         </NavigationTab>
@@ -64,7 +65,7 @@ export default function SiteHeader() {
   }
 
   return (
-    <header className="border-border/40 bg-background/95 supports-[backdrop-filter]:bg-background/60 sticky top-0 z-50 flex h-10 w-full border-b px-4 backdrop-blur">
+    <header className="glass sticky top-0 z-50 flex h-12 w-full border-b border-border/50 px-6 backdrop-blur-xl supports-[backdrop-filter]:bg-background/80">
       <div className="min-w-[200px] w-auto flex items-center">
         <a href={webuiPrefix} className="flex items-center gap-2">
           <MountainIcon className="size-4 text-emerald-600" aria-hidden="true" />
@@ -91,7 +92,7 @@ export default function SiteHeader() {
         )}
       </div>
 
-      <div className="flex h-10 flex-1 items-center justify-center">
+      <div className="flex h-12 flex-1 items-center justify-center">
         <TabsNavigation />
         {isGuestMode && (
           <div className="ml-2 self-center px-2 py-1 text-xs bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-200 rounded-md">
@@ -100,7 +101,7 @@ export default function SiteHeader() {
         )}
       </div>
 
-      <nav className="w-[200px] flex items-center justify-end">
+      <nav className="w-[200px] flex items-center justify-end gap-1">
         <div className="flex items-center gap-2">
           {versionDisplay && (
             <span className="text-xs text-gray-500 dark:text-gray-400 mr-1">
