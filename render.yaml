@@ -3,7 +3,7 @@ services:
     name: climbing-web-service
     runtime: python
     buildCommand: "pip install -r requirements.txt"
-    startCommand: "python -m lightrag.api.lightrag_server"
+    startCommand: "python start.py"
     envVars:
       - key: PYTHON_VERSION
         value: "3.11"
