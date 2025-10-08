@@ -36,5 +36,5 @@ uvicorn
 # Web server
 gunicorn
 
-# Optional - add if using OpenAI
+# OpenAI integration
 openai
