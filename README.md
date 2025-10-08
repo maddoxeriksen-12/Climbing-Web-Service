@@ -1,10 +1,10 @@
 # Climbing Performance Intelligence System
 
-An AI-powered system for analyzing climbing journal entries and providing personalized performance recommendations.
+An AI-powered system for analyzing climbing journal entries and providing personalized performance recommendations. Built on top of LightRAG - a powerful Retrieval-Augmented Generation (RAG) system that combines knowledge graphs with vector embeddings.
 
 ## Overview
 
-This system extends LightRAG with specialized capabilities for climbing performance analysis. It processes natural language journal entries to extract structured data about climbing sessions, discovers patterns in performance, and generates personalized recommendations.
+This is a complete fork of LightRAG enhanced with specialized capabilities for climbing performance analysis. It processes natural language journal entries to extract structured data about climbing sessions, discovers patterns in performance, and generates personalized recommendations.
 
 ## Features
 
