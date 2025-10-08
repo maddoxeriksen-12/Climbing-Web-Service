@@ -4,6 +4,119 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card'
 import { cn } from '@/lib/utils'
 import { PlusIcon, CalendarIcon, ClockIcon, MountainIcon, SparklesIcon } from 'lucide-react'
 
+// Animated climbing background component
+function ClimbingBackground() {
+  return (
+    <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      {/* Animated mountain silhouettes */}
+      <div className="absolute bottom-0 left-0 w-full h-64 opacity-5">
+        <svg viewBox="0 0 1200 300" className="w-full h-full">
+          {/* Background mountains */}
+          <path
+            d="M0 300 L200 150 L400 200 L600 120 L800 180 L1000 100 L1200 150 L1200 300 Z"
+            fill="currentColor"
+            className="text-muted-foreground animate-pulse"
+            style={{ animationDuration: '8s' }}
+          />
+          {/* Foreground mountains */}
+          <path
+            d="M0 300 L150 180 L350 220 L550 160 L750 200 L950 140 L1150 180 L1200 200 L1200 300 Z"
+            fill="currentColor"
+            className="text-muted-foreground/30"
+          />
+        </svg>
+      </div>
+
+      {/* Animated climber dyno sequence */}
+      <div className="absolute bottom-32 left-1/2 transform -translate-x-1/2">
+        <svg viewBox="0 0 200 200" className="w-32 h-32">
+          {/* Climbing holds */}
+          <circle
+            cx="60" cy="120" r="8"
+            fill="none" stroke="currentColor" strokeWidth="2"
+            className="text-muted-foreground/20"
+          />
+          <circle
+            cx="140" cy="80" r="8"
+            fill="none" stroke="currentColor" strokeWidth="2"
+            className="text-muted-foreground/30"
+          />
+          <circle
+            cx="100" cy="60" r="6"
+            fill="none" stroke="currentColor" strokeWidth="2"
+            className="text-muted-foreground/40 animate-pulse"
+            style={{ animationDuration: '3s' }}
+          />
+
+          {/* Climber silhouette - dyno animation */}
+          <g className="animate-dyno">
+            {/* Body */}
+            <ellipse cx="100" cy="140" rx="12" ry="25" fill="currentColor" className="text-foreground/80" />
+
+            {/* Arms reaching */}
+            <line x1="88" y1="125" x2="65" y2="110" stroke="currentColor" strokeWidth="3" className="text-foreground/80" />
+            <line x1="112" y1="125" x2="135" y2="95" stroke="currentColor" strokeWidth="3" className="text-foreground/80" />
+
+            {/* Legs */}
+            <line x1="95" y1="165" x2="85" y2="180" stroke="currentColor" strokeWidth="3" className="text-foreground/80" />
+            <line x1="105" y1="165" x2="115" y2="175" stroke="currentColor" strokeWidth="3" className="text-foreground/80" />
+
+            {/* Head */}
+            <circle cx="100" cy="115" r="8" fill="currentColor" className="text-foreground/80" />
+          </g>
+
+          {/* Rope */}
+          <path
+            d="M100 115 Q120 80 140 60"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            className="text-muted-foreground/40"
+            strokeDasharray="5,5"
+          />
+
+          {/* Movement lines */}
+          <g className="animate-ping" style={{ animationDuration: '2s' }}>
+            <circle cx="140" cy="60" r="2" fill="currentColor" className="text-primary/50" />
+            <circle cx="145" cy="55" r="1.5" fill="currentColor" className="text-primary/30" />
+            <circle cx="150" cy="50" r="1" fill="currentColor" className="text-primary/20" />
+          </g>
+        </svg>
+      </div>
+
+      {/* Floating climbing holds */}
+      <div className="absolute top-20 left-20 animate-float-1">
+        <svg viewBox="0 0 40 40" className="w-8 h-8">
+          <path
+            d="M20 10 L25 20 L20 25 L15 20 Z"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            className="text-muted-foreground/20"
+          />
+        </svg>
+      </div>
+
+      <div className="absolute top-32 right-32 animate-float-2">
+        <svg viewBox="0 0 40 40" className="w-6 h-6">
+          <circle cx="20" cy="20" r="8" fill="none" stroke="currentColor" strokeWidth="2" className="text-muted-foreground/25" />
+        </svg>
+      </div>
+
+      <div className="absolute bottom-40 right-20 animate-float-3">
+        <svg viewBox="0 0 40 40" className="w-7 h-7">
+          <rect x="15" y="15" width="10" height="10" rx="2" fill="none" stroke="currentColor" strokeWidth="2" className="text-muted-foreground/20" />
+        </svg>
+      </div>
+
+      {/* Climbing route path */}
+      <div className="absolute right-10 top-1/4 bottom-1/4 w-1 bg-muted-foreground/20">
+        <div className="absolute top-0 w-3 h-3 bg-primary/60 rounded-full animate-route-progress"></div>
+      </div>
+    </div>
+  )
+}
+
 // Mock journal entry data - in production this would come from API
 interface JournalEntry {
   id: string
@@ -392,7 +505,8 @@ export default function JournalHistory() {
       >
         {/* Landing Page - Centered Content */}
         {!showHistory && (
-          <div className="flex flex-col items-center justify-center min-h-[80vh] px-6">
+          <div className="relative flex flex-col items-center justify-center min-h-[80vh] px-6">
+            <ClimbingBackground />
             {/* Centered Journal Title */}
             <div className="text-center mb-12 animate-fade-in">
               <h2 className="text-4xl font-bold mb-2">Welcome to Your Journal</h2>
