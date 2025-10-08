@@ -4,83 +4,118 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card'
 import { cn } from '@/lib/utils'
 import { PlusIcon, CalendarIcon, ClockIcon, MountainIcon, SparklesIcon } from 'lucide-react'
 
-// Charcoal-style mountain background component
-function CharcoalMountainBackground() {
+// Complex charcoal-style mountain background component
+function CharcoalMountainBackground({ charcoalActive }: { charcoalActive: boolean }) {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      <div className="absolute bottom-0 left-0 w-full h-80 opacity-8">
-        <svg viewBox="0 0 1400 400" className="w-full h-full">
-          {/* Background charcoal mountain - broken and organic */}
-          <g className="text-foreground/20">
-            {/* Main mountain silhouette with broken charcoal effect */}
-            <path
-              d="M0 400 L120 280 Q200 240 280 260 T420 220 L520 240 Q600 200 680 220 T820 180 L900 200 Q980 160 1040 180 T1180 140 L1260 160 Q1320 120 1400 140 L1400 400 Z"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="3"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="opacity-30"
-            />
-            {/* Broken charcoal fragments */}
-            <path d="M320 260 Q340 250 360 255" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            <path d="M580 200 Q600 195 620 200" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            <path d="M850 160 Q870 155 890 160" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-            <path d="M1100 120 Q1120 115 1140 120" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      <div className="absolute inset-0 opacity-6">
+        <svg viewBox="0 0 2000 2000" className="w-full h-full">
+          {/* Background layer - distant mountains */}
+          <g className="text-foreground/8">
+            <path d="M0 2000 L200 1600 Q400 1400 600 1500 T1000 1300 L1200 1400 Q1400 1200 1600 1300 T2000 1100 L2000 2000 Z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M0 2000 L150 1700 Q350 1500 550 1600 T950 1400 L1100 1500 Q1300 1300 1500 1400 T1900 1200 L2000 1250 L2000 2000 Z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
           </g>
 
-          {/* Middle ground mountain - more defined charcoal strokes */}
+          {/* Middle distance mountains */}
+          <g className="text-foreground/12">
+            <path d="M0 2000 L100 1400 Q300 1200 500 1300 T800 1100 L950 1200 Q1150 1000 1350 1100 T1650 900 L1800 1000 Q1900 850 2000 900 L2000 2000 Z" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M0 2000 L80 1450 Q280 1250 480 1350 T780 1150 L880 1250 Q1080 1050 1280 1150 T1580 950 L1680 1050 Q1780 900 1880 950 L2000 920 L2000 2000 Z" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+
+            {/* Broken charcoal pieces */}
+            <path d="M450 1300 Q470 1290 490 1295" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            <path d="M750 1100 Q770 1090 790 1095" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
+            <path d="M1050 1200 Q1070 1190 1090 1195" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            <path d="M1350 1000 Q1370 990 1390 995" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
+          </g>
+
+          {/* Foreground mountains - highly detailed */}
           <g className="text-foreground/15">
-            <path
-              d="M0 400 L80 300 Q160 260 240 280 T380 240 L460 260 Q520 220 580 240 T700 200 L760 220 Q820 180 880 200 T1000 160 L1060 180 Q1120 140 1180 160 T1300 120 L1360 140 L1400 120 L1400 400 Z"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="opacity-40"
-            />
-            {/* Organic charcoal breaks */}
-            <path d="M200 280 Q220 275 240 280" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
-            <path d="M500 240 Q520 235 540 240" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-            <path d="M750 200 Q770 195 790 200" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
-            <path d="M1000 160 Q1020 155 1040 160" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            <path d="M0 2000 L50 1200 Q250 1000 450 1100 T750 900 L850 1000 Q1050 800 1250 900 T1550 700 L1650 800 Q1750 650 1850 700 L2000 650 L2000 2000 Z" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M0 2000 L30 1250 Q230 1050 430 1150 T730 950 L830 1050 Q1030 850 1230 950 T1530 750 L1630 850 Q1730 700 1830 750 L2000 700 L2000 2000 Z" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+
+            {/* Complex charcoal fragments */}
+            <path d="M200 1100 Q220 1090 240 1095 Q250 1098 260 1095" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <path d="M500 900 Q520 890 540 895 Q550 898 560 895" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            <path d="M800 1000 Q820 990 840 995 Q850 998 860 995" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <path d="M1100 800 Q1120 790 1140 795 Q1150 798 1160 795" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            <path d="M1400 900 Q1420 890 1440 895 Q1450 898 1460 895" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <path d="M1700 700 Q1720 690 1740 695 Q1750 698 1760 695" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
           </g>
 
-          {/* Foreground mountain - detailed charcoal work */}
-          <g className="text-foreground/10">
-            <path
-              d="M0 400 L40 320 Q120 280 200 300 T340 260 L400 280 Q460 240 520 260 T640 220 L680 240 Q740 200 800 220 T920 180 L960 200 Q1020 160 1080 180 T1200 140 L1240 160 Q1300 120 1360 140 L1400 120 L1400 400 Z"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="opacity-50"
-            />
-            {/* Detailed charcoal fragments and breaks */}
-            <path d="M150 300 Q170 295 190 300" fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" />
-            <path d="M350 260 Q370 255 390 260" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
-            <path d="M550 240 Q570 235 590 240" fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" />
-            <path d="M750 220 Q770 215 790 220" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
-            <path d="M950 180 Q970 175 990 180" fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" />
-            <path d="M1150 140 Q1170 135 1190 140" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
+          {/* Very foreground - detailed charcoal work */}
+          <g className="text-foreground/20">
+            <path d="M0 2000 L20 1000 Q220 800 420 900 T720 700 L820 800 Q1020 600 1220 700 T1520 500 L1620 600 Q1720 450 1820 500 L2000 450 L2000 2000 Z" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" />
+            <path d="M0 2000 L10 1050 Q210 850 410 950 T710 750 L810 850 Q1010 650 1210 750 T1510 550 L1610 650 Q1710 500 1810 550 L2000 500 L2000 2000 Z" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round" />
 
-            {/* Small charcoal dust particles */}
-            <circle cx="300" cy="270" r="0.5" fill="currentColor" className="opacity-30" />
-            <circle cx="650" cy="230" r="0.3" fill="currentColor" className="opacity-40" />
-            <circle cx="900" cy="190" r="0.4" fill="currentColor" className="opacity-25" />
-            <circle cx="1200" cy="150" r="0.3" fill="currentColor" className="opacity-35" />
+            {/* Highly detailed charcoal fragments */}
+            <path d="M150 900 Q170 890 190 895 Q200 898 210 895 Q220 892 230 895" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M450 700 Q470 690 490 695 Q500 698 510 695 Q520 692 530 695" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <path d="M750 800 Q770 790 790 795 Q800 798 810 795 Q820 792 830 795" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M1050 600 Q1070 590 1090 595 Q1100 598 1110 595 Q1120 592 1130 595" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <path d="M1350 700 Q1370 690 1390 695 Q1400 698 1410 695 Q1420 692 1430 695" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+            <path d="M1650 500 Q1670 490 1690 495 Q1700 498 1710 495 Q1720 492 1730 495" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+
+            {/* Charcoal dust and particles */}
+            <circle cx="300" cy="850" r="1" fill="currentColor" className="opacity-40" />
+            <circle cx="600" cy="750" r="0.8" fill="currentColor" className="opacity-50" />
+            <circle cx="900" cy="650" r="1.2" fill="currentColor" className="opacity-35" />
+            <circle cx="1200" cy="550" r="0.9" fill="currentColor" className="opacity-45" />
+            <circle cx="1500" cy="450" r="1.1" fill="currentColor" className="opacity-40" />
+            <circle cx="1800" cy="350" r="0.7" fill="currentColor" className="opacity-55" />
+
+            {/* Small charcoal smears */}
+            <ellipse cx="400" cy="820" rx="3" ry="1" fill="currentColor" className="opacity-30" />
+            <ellipse cx="700" cy="720" rx="2.5" ry="0.8" fill="currentColor" className="opacity-35" />
+            <ellipse cx="1000" cy="620" rx="3.5" ry="1.2" fill="currentColor" className="opacity-25" />
+            <ellipse cx="1300" cy="520" rx="2" ry="0.7" fill="currentColor" className="opacity-40" />
+            <ellipse cx="1600" cy="420" rx="4" ry="1.5" fill="currentColor" className="opacity-30" />
           </g>
 
-          {/* Subtle charcoal smudges and broken areas */}
-          <g className="text-foreground/5">
-            <path d="M450 280 Q470 270 490 275" fill="none" stroke="currentColor" strokeWidth="0.5" strokeLinecap="round" />
-            <path d="M720 240 Q740 230 760 235" fill="none" stroke="currentColor" strokeWidth="0.3" strokeLinecap="round" />
-            <path d="M1050 160 Q1070 150 1090 155" fill="none" stroke="currentColor" strokeWidth="0.4" strokeLinecap="round" />
+          {/* Broken charcoal pieces and smudges */}
+          <g className="text-foreground/6">
+            <path d="M350 950 Q370 940 390 945" fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" />
+            <path d="M650 850 Q670 840 690 845" fill="none" stroke="currentColor" strokeWidth="0.6" strokeLinecap="round" />
+            <path d="M950 750 Q970 740 990 745" fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" />
+            <path d="M1250 650 Q1270 640 1290 645" fill="none" stroke="currentColor" strokeWidth="0.6" strokeLinecap="round" />
+            <path d="M1550 550 Q1570 540 1590 545" fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" />
+            <path d="M1850 450 Q1870 440 1890 445" fill="none" stroke="currentColor" strokeWidth="0.6" strokeLinecap="round" />
           </g>
         </svg>
       </div>
+
+      {/* Scrolling charcoal effect */}
+      {charcoalActive && (
+        <div className="absolute inset-0 pointer-events-none">
+          <svg viewBox="0 0 2000 2000" className="w-full h-full">
+            {/* Random charcoal pieces that appear during scroll */}
+            <g className="text-foreground/25 animate-charcoal-fall-1">
+              <path d="M1200 0 Q1210 -10 1220 0 Q1230 10 1240 0" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+              <circle cx="1220" cy="5" r="1.5" fill="currentColor" className="opacity-60" />
+            </g>
+
+            <g className="text-foreground/30 animate-charcoal-fall-2">
+              <path d="M800 0 Q810 -8 820 0 Q830 8 840 0" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
+              <circle cx="825" cy="3" r="1" fill="currentColor" className="opacity-50" />
+            </g>
+
+            <g className="text-foreground/20 animate-charcoal-fall-3">
+              <path d="M1600 0 Q1610 -12 1620 0 Q1630 12 1640 0" fill="none" stroke="currentColor" strokeWidth="3.5" strokeLinecap="round" />
+              <circle cx="1625" cy="7" r="2" fill="currentColor" className="opacity-40" />
+              <circle cx="1635" cy="2" r="0.8" fill="currentColor" className="opacity-60" />
+            </g>
+
+            <g className="text-foreground/35 animate-charcoal-fall-4">
+              <path d="M400 0 Q410 -6 420 0 Q430 6 440 0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            </g>
+
+            <g className="text-foreground/25 animate-charcoal-fall-5">
+              <path d="M1800 0 Q1810 -15 1820 0 Q1830 15 1840 0" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+              <circle cx="1825" cy="8" r="1.8" fill="currentColor" className="opacity-45" />
+              <circle cx="1835" cy="-2" r="1.2" fill="currentColor" className="opacity-55" />
+            </g>
+          </svg>
+        </div>
+      )}
     </div>
   )
 }
@@ -349,6 +384,7 @@ export default function JournalHistory() {
   const [journalText, setJournalText] = useState('')
   const [optOutSharing, setOptOutSharing] = useState(false)
   const [selectedBackground, setSelectedBackground] = useState('climbing')
+  const [charcoalActive, setCharcoalActive] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
   const promptIntervalRef = useRef<NodeJS.Timeout | null>(null)
 
@@ -416,18 +452,26 @@ export default function JournalHistory() {
     }
   }, [])
 
-  // Scroll detection for showing history
+  // Scroll detection for showing history and charcoal effects
   useEffect(() => {
     const handleScroll = () => {
       if (!containerRef.current) return
 
       const scrollTop = containerRef.current.scrollTop
       const threshold = 200 // Show history after scrolling 200px
+      const charcoalThreshold = 50 // Start charcoal effect after scrolling 50px
 
       if (scrollTop > threshold && !showHistory) {
         setShowHistory(true)
       } else if (scrollTop <= threshold && showHistory) {
         setShowHistory(false)
+      }
+
+      // Activate charcoal falling effect
+      if (scrollTop > charcoalThreshold && !charcoalActive) {
+        setCharcoalActive(true)
+      } else if (scrollTop <= charcoalThreshold && charcoalActive) {
+        setCharcoalActive(false)
       }
 
       // Load more entries when near bottom (only when history is shown)
@@ -446,7 +490,7 @@ export default function JournalHistory() {
       container.addEventListener('scroll', handleScroll, { passive: true })
       return () => container.removeEventListener('scroll', handleScroll)
     }
-  }, [loadMoreEntries, loading, showHistory])
+  }, [loadMoreEntries, loading, showHistory, charcoalActive])
 
   return (
     <div className="flex flex-col h-full">
@@ -483,8 +527,8 @@ export default function JournalHistory() {
         {/* Landing Page - Centered Content */}
         {!showHistory && (
           <div className="relative flex flex-col items-center justify-center min-h-[80vh] px-6">
-            {selectedBackground === 'climbing' && <CharcoalMountainBackground />}
-            {selectedBackground === 'mountains' && <CharcoalMountainBackground />}
+            {selectedBackground === 'climbing' && <CharcoalMountainBackground charcoalActive={charcoalActive} />}
+            {selectedBackground === 'mountains' && <CharcoalMountainBackground charcoalActive={charcoalActive} />}
             {/* Centered Journal Title */}
             <div className="text-center mb-12 animate-fade-in">
               <h2 className="text-4xl font-bold mb-2">Welcome to Your Journal</h2>
