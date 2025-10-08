@@ -410,26 +410,33 @@ const createSigmaGraph = (rawGraph: RawGraph | null) => {
     const x = Math.random()
     const y = Math.random()
 
+    let nodeSize = rawNode.size || 3; // Default min size 3
+    nodeSize = Math.min(Math.max(nodeSize, 3), 8); // Clamp between 3 and 8
+
     graph.addNode(rawNode.id, {
       label: rawNode.labels.join(', '),
       color: rawNode.color,
       x: x,
       y: y,
-      size: rawNode.size,
+      size: nodeSize,
       // for node-border
       borderColor: Constants.nodeBorderColor,
-      borderSize: 0.2
+      borderSize: 0.5 // Increase border thickness
     })
   }
 
+  // For edges, set color with opacity
   // Add edges from raw graph data
   for (const rawEdge of rawGraph?.edges ?? []) {
     // Get weight from edge properties or default to 1
     const weight = rawEdge.properties?.weight !== undefined ? Number(rawEdge.properties.weight) : 1
 
+    const edgeColor = rawEdge.color || 'rgba(100, 100, 100, 0.8)'; // Default semi-transparent gray
+
     rawEdge.dynamicId = graph.addEdge(rawEdge.source, rawEdge.target, {
       label: rawEdge.properties?.keywords || undefined,
       size: weight, // Set initial size based on weight
+      color: edgeColor,
       originalWeight: weight, // Store original weight for recalculation
       type: 'curvedNoArrow' // Explicitly set edge type to no arrow
     })
@@ -452,13 +459,15 @@ const createSigmaGraph = (rawGraph: RawGraph | null) => {
     const sizeScale = maxEdgeSize - minEdgeSize
     graph.forEachEdge(edge => {
       const weight = graph.getEdgeAttribute(edge, 'originalWeight') || 1
-      const scaledSize = minEdgeSize + sizeScale * Math.pow((weight - minWeight) / weightRange, 0.5)
+      let scaledSize = minEdgeSize + sizeScale * Math.pow((weight - minWeight) / weightRange, 0.5)
+      scaledSize = Math.max(scaledSize, 2); // Minimum thickness 2
       graph.setEdgeAttribute(edge, 'size', scaledSize)
     })
   } else {
-    // If all weights are the same, use default size
+    // If all weights are the same, use average size
+    const avgSize = (minEdgeSize + maxEdgeSize) / 2;
     graph.forEachEdge(edge => {
-      graph.setEdgeAttribute(edge, 'size', minEdgeSize)
+      graph.setEdgeAttribute(edge, 'size', Math.max(avgSize, 2))
     })
   }
 

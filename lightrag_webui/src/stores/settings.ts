@@ -96,8 +96,8 @@ const useSettingsStoreBase = create<SettingsState>()(
       enableHideUnselectedEdges: true,
       enableEdgeEvents: false,
 
-      minEdgeSize: 1,
-      maxEdgeSize: 1,
+      minEdgeSize: 2,
+      maxEdgeSize: 6,
 
       graphQueryMaxDepth: 3,
       graphMaxNodes: 1000,
