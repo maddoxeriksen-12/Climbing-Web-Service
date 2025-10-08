@@ -16,15 +16,15 @@ import {
 const backgroundOptions = [
   {
     id: 'climbing',
-    name: 'Climbing Animation',
-    description: 'Animated climber with dyno moves and floating holds',
-    preview: '🏔️🤸‍♂️'
+    name: 'Charcoal Mountains',
+    description: 'Hand-drawn charcoal mountain silhouettes with organic strokes',
+    preview: '🏔️✏️'
   },
   {
     id: 'mountains',
-    name: 'Mountain Silhouettes',
-    description: 'Peaceful mountain range backdrop',
-    preview: '🏔️'
+    name: 'Charcoal Mountains',
+    description: 'Hand-drawn charcoal mountain silhouettes with organic strokes',
+    preview: '🏔️✏️'
   },
   {
     id: 'minimal',

@@ -4,114 +4,82 @@ import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card'
 import { cn } from '@/lib/utils'
 import { PlusIcon, CalendarIcon, ClockIcon, MountainIcon, SparklesIcon } from 'lucide-react'
 
-// Animated climbing background component
-function ClimbingBackground() {
+// Charcoal-style mountain background component
+function CharcoalMountainBackground() {
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
-      {/* Animated mountain silhouettes */}
-      <div className="absolute bottom-0 left-0 w-full h-64 opacity-5">
-        <svg viewBox="0 0 1200 300" className="w-full h-full">
-          {/* Background mountains */}
-          <path
-            d="M0 300 L200 150 L400 200 L600 120 L800 180 L1000 100 L1200 150 L1200 300 Z"
-            fill="currentColor"
-            className="text-muted-foreground animate-pulse"
-            style={{ animationDuration: '8s' }}
-          />
-          {/* Foreground mountains */}
-          <path
-            d="M0 300 L150 180 L350 220 L550 160 L750 200 L950 140 L1150 180 L1200 200 L1200 300 Z"
-            fill="currentColor"
-            className="text-muted-foreground/30"
-          />
-        </svg>
-      </div>
-
-      {/* Animated climber dyno sequence */}
-      <div className="absolute bottom-32 left-1/2 transform -translate-x-1/2">
-        <svg viewBox="0 0 200 200" className="w-32 h-32">
-          {/* Climbing holds */}
-          <circle
-            cx="60" cy="120" r="8"
-            fill="none" stroke="currentColor" strokeWidth="2"
-            className="text-muted-foreground/20"
-          />
-          <circle
-            cx="140" cy="80" r="8"
-            fill="none" stroke="currentColor" strokeWidth="2"
-            className="text-muted-foreground/30"
-          />
-          <circle
-            cx="100" cy="60" r="6"
-            fill="none" stroke="currentColor" strokeWidth="2"
-            className="text-muted-foreground/40 animate-pulse"
-            style={{ animationDuration: '3s' }}
-          />
-
-          {/* Climber silhouette - dyno animation */}
-          <g className="animate-dyno">
-            {/* Body */}
-            <ellipse cx="100" cy="140" rx="12" ry="25" fill="currentColor" className="text-foreground/80" />
-
-            {/* Arms reaching */}
-            <line x1="88" y1="125" x2="65" y2="110" stroke="currentColor" strokeWidth="3" className="text-foreground/80" />
-            <line x1="112" y1="125" x2="135" y2="95" stroke="currentColor" strokeWidth="3" className="text-foreground/80" />
-
-            {/* Legs */}
-            <line x1="95" y1="165" x2="85" y2="180" stroke="currentColor" strokeWidth="3" className="text-foreground/80" />
-            <line x1="105" y1="165" x2="115" y2="175" stroke="currentColor" strokeWidth="3" className="text-foreground/80" />
-
-            {/* Head */}
-            <circle cx="100" cy="115" r="8" fill="currentColor" className="text-foreground/80" />
+      <div className="absolute bottom-0 left-0 w-full h-80 opacity-8">
+        <svg viewBox="0 0 1400 400" className="w-full h-full">
+          {/* Background charcoal mountain - broken and organic */}
+          <g className="text-foreground/20">
+            {/* Main mountain silhouette with broken charcoal effect */}
+            <path
+              d="M0 400 L120 280 Q200 240 280 260 T420 220 L520 240 Q600 200 680 220 T820 180 L900 200 Q980 160 1040 180 T1180 140 L1260 160 Q1320 120 1400 140 L1400 400 Z"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="opacity-30"
+            />
+            {/* Broken charcoal fragments */}
+            <path d="M320 260 Q340 250 360 255" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <path d="M580 200 Q600 195 620 200" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            <path d="M850 160 Q870 155 890 160" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
+            <path d="M1100 120 Q1120 115 1140 120" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
           </g>
 
-          {/* Rope */}
-          <path
-            d="M100 115 Q120 80 140 60"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            className="text-muted-foreground/40"
-            strokeDasharray="5,5"
-          />
+          {/* Middle ground mountain - more defined charcoal strokes */}
+          <g className="text-foreground/15">
+            <path
+              d="M0 400 L80 300 Q160 260 240 280 T380 240 L460 260 Q520 220 580 240 T700 200 L760 220 Q820 180 880 200 T1000 160 L1060 180 Q1120 140 1180 160 T1300 120 L1360 140 L1400 120 L1400 400 Z"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="opacity-40"
+            />
+            {/* Organic charcoal breaks */}
+            <path d="M200 280 Q220 275 240 280" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
+            <path d="M500 240 Q520 235 540 240" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+            <path d="M750 200 Q770 195 790 200" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
+            <path d="M1000 160 Q1020 155 1040 160" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+          </g>
 
-          {/* Movement lines */}
-          <g className="animate-ping" style={{ animationDuration: '2s' }}>
-            <circle cx="140" cy="60" r="2" fill="currentColor" className="text-primary/50" />
-            <circle cx="145" cy="55" r="1.5" fill="currentColor" className="text-primary/30" />
-            <circle cx="150" cy="50" r="1" fill="currentColor" className="text-primary/20" />
+          {/* Foreground mountain - detailed charcoal work */}
+          <g className="text-foreground/10">
+            <path
+              d="M0 400 L40 320 Q120 280 200 300 T340 260 L400 280 Q460 240 520 260 T640 220 L680 240 Q740 200 800 220 T920 180 L960 200 Q1020 160 1080 180 T1200 140 L1240 160 Q1300 120 1360 140 L1400 120 L1400 400 Z"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="opacity-50"
+            />
+            {/* Detailed charcoal fragments and breaks */}
+            <path d="M150 300 Q170 295 190 300" fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" />
+            <path d="M350 260 Q370 255 390 260" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
+            <path d="M550 240 Q570 235 590 240" fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" />
+            <path d="M750 220 Q770 215 790 220" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
+            <path d="M950 180 Q970 175 990 180" fill="none" stroke="currentColor" strokeWidth="0.8" strokeLinecap="round" />
+            <path d="M1150 140 Q1170 135 1190 140" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" />
+
+            {/* Small charcoal dust particles */}
+            <circle cx="300" cy="270" r="0.5" fill="currentColor" className="opacity-30" />
+            <circle cx="650" cy="230" r="0.3" fill="currentColor" className="opacity-40" />
+            <circle cx="900" cy="190" r="0.4" fill="currentColor" className="opacity-25" />
+            <circle cx="1200" cy="150" r="0.3" fill="currentColor" className="opacity-35" />
+          </g>
+
+          {/* Subtle charcoal smudges and broken areas */}
+          <g className="text-foreground/5">
+            <path d="M450 280 Q470 270 490 275" fill="none" stroke="currentColor" strokeWidth="0.5" strokeLinecap="round" />
+            <path d="M720 240 Q740 230 760 235" fill="none" stroke="currentColor" strokeWidth="0.3" strokeLinecap="round" />
+            <path d="M1050 160 Q1070 150 1090 155" fill="none" stroke="currentColor" strokeWidth="0.4" strokeLinecap="round" />
           </g>
         </svg>
-      </div>
-
-      {/* Floating climbing holds */}
-      <div className="absolute top-20 left-20 animate-float-1">
-        <svg viewBox="0 0 40 40" className="w-8 h-8">
-          <path
-            d="M20 10 L25 20 L20 25 L15 20 Z"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            className="text-muted-foreground/20"
-          />
-        </svg>
-      </div>
-
-      <div className="absolute top-32 right-32 animate-float-2">
-        <svg viewBox="0 0 40 40" className="w-6 h-6">
-          <circle cx="20" cy="20" r="8" fill="none" stroke="currentColor" strokeWidth="2" className="text-muted-foreground/25" />
-        </svg>
-      </div>
-
-      <div className="absolute bottom-40 right-20 animate-float-3">
-        <svg viewBox="0 0 40 40" className="w-7 h-7">
-          <rect x="15" y="15" width="10" height="10" rx="2" fill="none" stroke="currentColor" strokeWidth="2" className="text-muted-foreground/20" />
-        </svg>
-      </div>
-
-      {/* Climbing route path */}
-      <div className="absolute right-10 top-1/4 bottom-1/4 w-1 bg-muted-foreground/20">
-        <div className="absolute top-0 w-3 h-3 bg-primary/60 rounded-full animate-route-progress"></div>
       </div>
     </div>
   )
@@ -515,26 +483,8 @@ export default function JournalHistory() {
         {/* Landing Page - Centered Content */}
         {!showHistory && (
           <div className="relative flex flex-col items-center justify-center min-h-[80vh] px-6">
-            {selectedBackground === 'climbing' && <ClimbingBackground />}
-            {selectedBackground === 'mountains' && (
-              <div className="absolute inset-0 overflow-hidden pointer-events-none">
-                <div className="absolute bottom-0 left-0 w-full h-64 opacity-5">
-                  <svg viewBox="0 0 1200 300" className="w-full h-full">
-                    <path
-                      d="M0 300 L200 150 L400 200 L600 120 L800 180 L1000 100 L1200 150 L1200 300 Z"
-                      fill="currentColor"
-                      className="text-muted-foreground animate-pulse"
-                      style={{ animationDuration: '8s' }}
-                    />
-                    <path
-                      d="M0 300 L150 180 L350 220 L550 160 L750 200 L950 140 L1150 180 L1200 200 L1200 300 Z"
-                      fill="currentColor"
-                      className="text-muted-foreground/30"
-                    />
-                  </svg>
-                </div>
-              </div>
-            )}
+            {selectedBackground === 'climbing' && <CharcoalMountainBackground />}
+            {selectedBackground === 'mountains' && <CharcoalMountainBackground />}
             {/* Centered Journal Title */}
             <div className="text-center mb-12 animate-fade-in">
               <h2 className="text-4xl font-bold mb-2">Welcome to Your Journal</h2>
