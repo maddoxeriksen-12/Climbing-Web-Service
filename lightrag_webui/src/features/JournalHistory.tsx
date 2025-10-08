@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useCallback } from 'react'
 import Button from '@/components/ui/Button'
 import { Card, CardHeader, CardTitle, CardContent } from '@/components/ui/Card'
 import { cn } from '@/lib/utils'
-import { PlusIcon, CalendarIcon, ClockIcon, MountainIcon } from 'lucide-react'
+import { PlusIcon, CalendarIcon, ClockIcon, MountainIcon, SparklesIcon } from 'lucide-react'
 
 // Mock journal entry data - in production this would come from API
 interface JournalEntry {
@@ -15,6 +15,31 @@ interface JournalEntry {
   mood?: 'great' | 'good' | 'okay' | 'tough'
   insights?: string[]
 }
+
+// Rotating journal prompts
+const journalPrompts = [
+  'What\'s your climbing goal for today?',
+  'How did that last project feel?',
+  'Any new techniques you discovered?',
+  'What\'s your energy level like right now?',
+  'What did you eat before climbing today?',
+  'How\'s your recovery from last session?',
+  'What\'s your mental state on the wall?',
+  'Any gear or equipment notes?',
+  'How did the weather affect your climbing?',
+  'What\'s your warmup routine like today?'
+]
+
+// Recommendations for optimal insights
+const recommendations = [
+  'Include specific grades attempted and completed',
+  'Note pre-climb nutrition and timing',
+  'Describe physical and mental state',
+  'Mention training activities from recent days',
+  'Record environmental conditions',
+  'Share what contributed to success or challenges',
+  'Include rest and recovery information'
+]
 
 // Mock data for demonstration
 const mockJournalEntries: JournalEntry[] = [
@@ -238,7 +263,10 @@ function JournalEntryCard({ entry, index }: { entry: JournalEntry; index: number
 export default function JournalHistory() {
   const [entries, setEntries] = useState<JournalEntry[]>(mockJournalEntries)
   const [loading, setLoading] = useState(false)
+  const [currentPrompt, setCurrentPrompt] = useState(0)
+  const [showHistory, setShowHistory] = useState(false)
   const containerRef = useRef<HTMLDivElement>(null)
+  const promptIntervalRef = useRef<NodeJS.Timeout | null>(null)
 
   const loadMoreEntries = useCallback(async () => {
     if (loading) return
@@ -265,64 +293,169 @@ export default function JournalHistory() {
     setLoading(false)
   }, [loading])
 
+  // Rotating prompt effect
+  useEffect(() => {
+    promptIntervalRef.current = setInterval(() => {
+      setCurrentPrompt((prev) => (prev + 1) % journalPrompts.length)
+    }, 4000) // Change every 4 seconds
+
+    return () => {
+      if (promptIntervalRef.current) {
+        clearInterval(promptIntervalRef.current)
+      }
+    }
+  }, [])
+
+  // Scroll detection for showing history
   useEffect(() => {
     const handleScroll = () => {
       if (!containerRef.current) return
 
-      const { scrollTop, scrollHeight, clientHeight } = containerRef.current
-      const isNearBottom = scrollTop + clientHeight >= scrollHeight - 200
+      const scrollTop = containerRef.current.scrollTop
+      const threshold = 200 // Show history after scrolling 200px
 
-      if (isNearBottom && !loading) {
-        loadMoreEntries()
+      if (scrollTop > threshold && !showHistory) {
+        setShowHistory(true)
+      } else if (scrollTop <= threshold && showHistory) {
+        setShowHistory(false)
+      }
+
+      // Load more entries when near bottom (only when history is shown)
+      if (showHistory) {
+        const { scrollHeight, clientHeight } = containerRef.current
+        const isNearBottom = scrollTop + clientHeight >= scrollHeight - 200
+
+        if (isNearBottom && !loading) {
+          loadMoreEntries()
+        }
       }
     }
 
     const container = containerRef.current
     if (container) {
-      container.addEventListener('scroll', handleScroll)
+      container.addEventListener('scroll', handleScroll, { passive: true })
       return () => container.removeEventListener('scroll', handleScroll)
     }
-  }, [loadMoreEntries, loading])
+  }, [loadMoreEntries, loading, showHistory])
 
   return (
     <div className="flex flex-col h-full">
-      <div className="flex items-center justify-between p-6 border-b border-border/50">
+      {/* Fixed header that becomes "Journal History" when scrolled */}
+      <div className={cn(
+        'flex items-center justify-between p-6 border-b border-border/50 transition-all duration-500',
+        showHistory ? 'bg-background/80 backdrop-blur-xl shadow-apple' : 'bg-transparent'
+      )}>
         <div>
-          <h1 className="text-2xl font-bold tracking-tight">Journal History</h1>
-          <p className="text-muted-foreground mt-1">
-            Your climbing journey, day by day
-          </p>
+          <h1 className={cn(
+            'font-bold tracking-tight transition-all duration-500',
+            showHistory ? 'text-xl' : 'text-3xl text-center w-full'
+          )}>
+            {showHistory ? 'Journal History' : 'Journal'}
+          </h1>
+          {showHistory && (
+            <p className="text-muted-foreground mt-1 text-sm">
+              Your climbing journey, day by day
+            </p>
+          )}
         </div>
-        <Button className="shadow-apple hover:shadow-apple-md transition-all duration-200">
-          <PlusIcon className="h-4 w-4 mr-2" />
-          New Entry
-        </Button>
+        {showHistory && (
+          <Button className="shadow-apple hover:shadow-apple-md transition-all duration-200">
+            <PlusIcon className="h-4 w-4 mr-2" />
+            New Entry
+          </Button>
+        )}
       </div>
 
       <div
         ref={containerRef}
-        className="flex-1 overflow-y-auto px-6 py-4"
+        className="flex-1 overflow-y-auto"
       >
-        <div className="max-w-2xl mx-auto">
-          {entries.map((entry, index) => (
-            <JournalEntryCard
-              key={entry.id}
-              entry={entry}
-              index={index}
-            />
-          ))}
-
-          {loading && (
-            <div className="flex items-center justify-center py-8">
-              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+        {/* Landing Page - Centered Content */}
+        {!showHistory && (
+          <div className="flex flex-col items-center justify-center min-h-[80vh] px-6">
+            {/* Centered Journal Title */}
+            <div className="text-center mb-12 animate-fade-in">
+              <h2 className="text-4xl font-bold mb-2">Welcome to Your Journal</h2>
+              <p className="text-muted-foreground text-lg">
+                Track your climbing progress and get personalized insights
+              </p>
             </div>
-          )}
 
-          <div className="text-center py-8 text-muted-foreground">
-            <MountainIcon className="h-12 w-12 mx-auto mb-4 opacity-50" />
-            <p className="text-sm">Scroll to load more entries</p>
+            {/* Rotating Message Box */}
+            <Card className="max-w-md w-full mb-8 shadow-apple-lg animate-scale-in">
+              <CardContent className="p-8 text-center">
+                <SparklesIcon className="h-8 w-8 mx-auto mb-4 text-primary animate-pulse" />
+                <p className="text-lg font-medium min-h-[3rem] flex items-center justify-center transition-all duration-500">
+                  {journalPrompts[currentPrompt]}
+                </p>
+                <div className="flex justify-center mt-4 space-x-2">
+                  {journalPrompts.map((_, index) => (
+                    <div
+                      key={index}
+                      className={cn(
+                        'w-2 h-2 rounded-full transition-all duration-300',
+                        index === currentPrompt ? 'bg-primary w-6' : 'bg-muted-foreground/30'
+                      )}
+                    />
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Recommendations Section */}
+            <div className="max-w-2xl w-full animate-slide-up" style={{ animationDelay: '0.2s' }}>
+              <h3 className="text-xl font-semibold text-center mb-6">
+                For Optimal Recommendations, Include:
+              </h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {recommendations.map((rec, index) => (
+                  <Card key={index} className="shadow-apple hover:shadow-apple-md transition-all duration-200">
+                    <CardContent className="p-4">
+                      <p className="text-sm text-muted-foreground flex items-start gap-3">
+                        <span className="text-primary mt-1.5 text-xs">•</span>
+                        <span>{rec}</span>
+                      </p>
+                    </CardContent>
+                  </Card>
+                ))}
+              </div>
+            </div>
+
+            {/* Scroll Indicator */}
+            <div className="mt-16 text-center animate-bounce">
+              <p className="text-muted-foreground text-sm mb-2">Scroll down to view your journal history</p>
+              <div className="w-6 h-10 border-2 border-muted-foreground/30 rounded-full mx-auto flex justify-center">
+                <div className="w-1 h-3 bg-muted-foreground/50 rounded-full mt-2 animate-pulse"></div>
+              </div>
+            </div>
           </div>
-        </div>
+        )}
+
+        {/* Journal History Section */}
+        {showHistory && (
+          <div className="px-6 py-8 animate-fade-in">
+            <div className="max-w-2xl mx-auto">
+              {entries.map((entry, index) => (
+                <JournalEntryCard
+                  key={entry.id}
+                  entry={entry}
+                  index={index}
+                />
+              ))}
+
+              {loading && (
+                <div className="flex items-center justify-center py-8">
+                  <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-primary"></div>
+                </div>
+              )}
+
+              <div className="text-center py-8 text-muted-foreground">
+                <MountainIcon className="h-12 w-12 mx-auto mb-4 opacity-50" />
+                <p className="text-sm">Scroll to load more entries</p>
+              </div>
+            </div>
+          </div>
+        )}
       </div>
     </div>
   )
