@@ -47,6 +47,9 @@ function TabsNavigation() {
         <NavigationTab value="retrieval" currentTab={currentTab}>
           Chat
         </NavigationTab>
+        <NavigationTab value="settings" currentTab={currentTab}>
+          Settings
+        </NavigationTab>
       </TabsList>
     </div>
   )

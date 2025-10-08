@@ -380,6 +380,7 @@ export default function JournalHistory() {
   const [showHistory, setShowHistory] = useState(false)
   const [journalText, setJournalText] = useState('')
   const [optOutSharing, setOptOutSharing] = useState(false)
+  const [selectedBackground, setSelectedBackground] = useState('climbing')
   const containerRef = useRef<HTMLDivElement>(null)
   const promptIntervalRef = useRef<NodeJS.Timeout | null>(null)
 
@@ -425,6 +426,14 @@ export default function JournalHistory() {
     setEntries(prev => [...prev, ...newEntries])
     setLoading(false)
   }, [loading])
+
+  // Load background preference from localStorage
+  useEffect(() => {
+    const savedBackground = localStorage.getItem('climbing-journal-background')
+    if (savedBackground) {
+      setSelectedBackground(savedBackground)
+    }
+  }, [])
 
   // Rotating prompt effect
   useEffect(() => {
@@ -506,7 +515,26 @@ export default function JournalHistory() {
         {/* Landing Page - Centered Content */}
         {!showHistory && (
           <div className="relative flex flex-col items-center justify-center min-h-[80vh] px-6">
-            <ClimbingBackground />
+            {selectedBackground === 'climbing' && <ClimbingBackground />}
+            {selectedBackground === 'mountains' && (
+              <div className="absolute inset-0 overflow-hidden pointer-events-none">
+                <div className="absolute bottom-0 left-0 w-full h-64 opacity-5">
+                  <svg viewBox="0 0 1200 300" className="w-full h-full">
+                    <path
+                      d="M0 300 L200 150 L400 200 L600 120 L800 180 L1000 100 L1200 150 L1200 300 Z"
+                      fill="currentColor"
+                      className="text-muted-foreground animate-pulse"
+                      style={{ animationDuration: '8s' }}
+                    />
+                    <path
+                      d="M0 300 L150 180 L350 220 L550 160 L750 200 L950 140 L1150 180 L1200 200 L1200 300 Z"
+                      fill="currentColor"
+                      className="text-muted-foreground/30"
+                    />
+                  </svg>
+                </div>
+              </div>
+            )}
             {/* Centered Journal Title */}
             <div className="text-center mb-12 animate-fade-in">
               <h2 className="text-4xl font-bold mb-2">Welcome to Your Journal</h2>
