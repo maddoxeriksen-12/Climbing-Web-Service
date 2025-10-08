@@ -3,16 +3,33 @@ services:
     name: climbing-web-service
     runtime: python
     buildCommand: "pip install -r requirements.txt"
-    startCommand: "gunicorn wsgi:application --worker-class uvicorn.workers.UvicornWorker --workers 4 --bind 0.0.0.0:$PORT"
+    startCommand: "python -m lightrag.api.lightrag_server"
     envVars:
       - key: PYTHON_VERSION
         value: "3.11"
+      - key: HOST
+        value: "0.0.0.0"
       - key: PORT
-        generateValue: true
+        fromDatabase: false
+        sync: false
       - key: OPENAI_API_KEY
         sync: false
-      - key: OPENAI_MODEL
+      - key: LLM_BINDING
+        value: "openai"
+      - key: LLM_MODEL
         value: "gpt-4o-mini"
-      - key: ENABLE_SHARED_STORAGE
-        value: "1"
+      - key: LLM_BINDING_HOST
+        value: "https://api.openai.com/v1"
+      - key: LLM_BINDING_API_KEY
+        sync: false
+      - key: EMBEDDING_BINDING
+        value: "openai"
+      - key: EMBEDDING_MODEL
+        value: "text-embedding-3-small"
+      - key: EMBEDDING_DIM
+        value: "1536"
+      - key: EMBEDDING_BINDING_HOST
+        value: "https://api.openai.com/v1"
+      - key: EMBEDDING_BINDING_API_KEY
+        sync: false
     autoDeploy: false
